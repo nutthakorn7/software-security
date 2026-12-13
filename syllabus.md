@@ -39,8 +39,8 @@ Use only the supplied sandbox. Preflight the Week 11 architecture/toolchain; a m
 | 5 | XSS, cookie/CSP and CSRF boundaries; student output-encoding correction and controls |
 | 6 | Authentication and access control; ownership/token-verification correction and tests |
 | 7 | Cumulative review and selected bounded mock checkpoints |
-| 8 | Individual midterm written examination |
-| 9 | Individual midterm practical examination |
+| 8 | Individual midterm written examination (cancelled 2026-12-13: now a single sitting, Tue 5 Jan 2027 — see note below) |
+| 9 | *Cancelled 2026-12-13 — practical merged into Week 8's single written exam; this slot's content/scheduling is not yet decided* |
 | 10 | API BOLA/mass assignment; bounded authorization/schema patch and regression tests |
 | 11 | Memory safety; fuzz/crash analysis, build-specific exploit/control and safe routine change |
 | 12 | Supply chain; SCA, resolver/SBOM and expected-signer/integrity verification |
@@ -55,12 +55,17 @@ Use only the supplied sandbox. Preflight the Week 11 architecture/toolchain; a m
 
 See [AGENDA.md](AGENDA.md) and the [lesson plans](docs/lesson-plans/) for topic-specific run sheets. All 20 slots are 150 minutes; the 12 teaching worksheets are Weeks 1–6 and 10–15.
 
+> **Midterm change, 2026-12-13:** the midterm is now one written exam, Tuesday 5 January 2027,
+> 14:00–15:30 (the official academic-calendar slot), not the Week 8/Week 9 class sessions above.
+> Whether Week 9's regular class slot still runs (and as what) has not been decided — flag to the
+> owner before publishing a revised week-by-week calendar.
+
 ## Assessment
 
 | Component | Course points | Mode |
 |---|---:|---|
 | 12 teaching worksheets, 2.5 each | 30 | Individual |
-| Midterm written W8 / practical W9 | 8 / 12 | Individual |
+| Midterm — single written exam (Tue 5 Jan 2027) | 20 | Individual |
 | Final written W18 / practical W19 | 10 / 15 | Individual / team |
 | Secure Build project | 15 | Teams of 2–3 |
 | Quiz / participation | 10 | Individual |
@@ -93,11 +98,11 @@ Drop the **lowest one weekly quiz**. Participation assesses the student's own wo
 | Interdisciplinary | 0 | 0 | 0 | 5 | 5 | 10 |
 | **Total** | **20** | **25** | **10** | **30** | **15** | **100** |
 
-Midterm written and practical each allocate raw Basic/Technical 50/50, giving course 4/4 and 6/6. Final written allocates raw 50/50, giving 5/5; final practical's 15 course points are Technical. These are classifications of the same marks, not extra grades.
+The midterm (now a single written exam, 2026-12-13) allocates raw Basic/Technical 50/50, giving course 10/10. Final written allocates raw 50/50, giving 5/5; final practical's 15 course points are Technical. These are classifications of the same marks, not extra grades.
 
 ## Examination and project arrangements
 
-Every exam slot is **150 minutes**: written work/checking 130 + administration 20; practical work 130 + briefing/submission 20. The final practical has four bounded stations, raw 100, with evidence and correction/control tests. The full older challenge bank is retained for practice/reference, not an additional mandatory fourteen-challenge sitting. Current private KOSEN papers, keys and preflight instructions are under `instructor/exams/kosen-02005094/`.
+Every exam slot is **150 minutes**: written work/checking 130 + administration 20; practical work 130 + briefing/submission 20. **Exception, 2026-12-13:** the midterm's single written sitting uses the official academic-calendar slot instead, 90 minutes (Tuesday 5 January 2027, 14:00–15:30); its internal administration/working split is not yet finalized. The final practical has four bounded stations, raw 100, with evidence and correction/control tests. The full older challenge bank is retained for practice/reference, not an additional mandatory fourteen-challenge sitting. Current private KOSEN papers, keys and preflight instructions are under `instructor/exams/kosen-02005094/`.
 
 Project teams remain 2–3. Submit a final report, code and a **video no longer than 5 minutes before Week 19**, following [project/README.md](project/README.md) and [REPORT-TEMPLATE.md](project/REPORT-TEMPLATE.md). Project clarification is in Weeks 16/20. Preserve the project rubric 20/25/25/15/10/5; apply documented contribution adjustment and cap the adjusted raw score at 100 before scaling to 15 course points.
 

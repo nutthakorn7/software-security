@@ -1,4 +1,10 @@
-# Lesson Plan — Week 9: Midterm — Individual Practical (paper)
+# Lesson Plan — Week 9: Midterm — Individual Practical (paper) — CANCELLED
+
+**Cancelled 2026-12-13.** This session does not run. The midterm is now a single written exam —
+see `docs/lesson-plans/week08-midterm-written.md` — Tuesday 5 January 2027, 14:00–15:30, 20% of the
+course. Everything below is kept for reference only.
+
+---
 
 | | |
 |---|---|

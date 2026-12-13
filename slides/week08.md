@@ -5,9 +5,9 @@ paginate: true
 header: "Software Security 2 · KOSEN02005094 · Week 8 · Midterm"
 ---
 
-# Week 8 — Midterm written examination
+# Week 8 — Midterm Exam (written only)
 ## KOSEN 02005094
-Weeks 1–6 · Tuesday 22 December 2026, 09:05–11:50 · our usual classroom
+Weeks 1–6 · Tuesday 5 January 2027, 14:00–15:30 · our usual classroom
 
 <!-- Confirm the current sitting paper, matching key and permitted aids before starting. This deck is KOSEN-specific; do not substitute it for MFU session papers. -->
 
@@ -15,10 +15,9 @@ Weeks 1–6 · Tuesday 22 December 2026, 09:05–11:50 · our usual classroom
 
 ## Format and time
 
-- **165-minute slot:** administration 10 + working/checking 145 + collection 10
-- **Ten questions ×10 raw = 100:** five Basic and five Technical
-- Suggested pace: 12 minutes per question (120 minutes) + 25 minutes checking = 145 working minutes
-- Course contribution: **8%**, split Basic 4 + Technical 4
+- **90-minute slot** (the official academic-calendar midterm sitting). Exact administration/working/collection split for this slot not yet finalized.
+- Written only — the separate individual practical sitting is cancelled; its 12% is now part of this exam
+- Course contribution: **20%** (previously 8% written + 12% practical). Exact question count/format for the combined paper not yet finalized — this slide still shows the old 8%-only structure below pending a content update.
 
 <!-- Administration is not additional task time. Use the current sitting variant and its matching key; the public specimen is practice material. -->
 
@@ -46,8 +45,8 @@ Read the provided scenario/code and explain mechanisms, corrections, legitimate 
 
 ## Collection and next session
 
-Stop task work when the 145-minute working window ends; follow the proctor's collection instructions.
+Stop task work when the working window ends; follow the proctor's collection instructions.
 
-Week 9 (Tuesday 29 December) is the individual four-station practical, also on paper and closed book.
+There is no separate Week 9 practical sitting — it is cancelled, and this single written exam covers all of its scope too.
 
-[Current specimen and scope](../labs/week08-midterm-written/exam.md)
+[Current specimen and scope](../labs/week08-midterm-written/exam.md) (specimen still reflects the old 8%-only format)

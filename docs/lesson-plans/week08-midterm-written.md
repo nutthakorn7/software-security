@@ -1,10 +1,14 @@
-# Lesson Plan — Week 8: Midterm written examination
+# Lesson Plan — Week 8: Midterm Exam (written only)
+
+**Updated 2026-12-13: the separate Week 9 individual practical sitting is cancelled; its 12% now
+counts toward this single written exam (20% of the course total). Exam date/time moved to the
+official academic-calendar midterm slot.**
 
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |
-| **Week / date** | 8 · Tuesday 22 December 2026, 09:05–11:50 |
-| **Contact time** | 165 min, one continuous written-exam block (`AGENDA.md`, *Exams: weeks 8, 9, 18 and 19*): 10 min administration + 145 min working/checking (12 min × 10 questions suggested pace + 25 min review) + 10 min collection |
+| **Week / date** | 8 · Tuesday 5 January 2027, 14:00–15:30 |
+| **Contact time** | 90 min, one continuous written-exam block (the official midterm slot). Exact administration/working/collection split and question count for the combined 20% paper not yet finalized. |
 | **Lab folder** | `labs/week08-midterm-written` — holds the public specimen paper, not a coding target |
 | **Slides** | `slides/week08.md` — proctor deck, not a teaching deck |
 | **Covers** | Weeks 1–6 |
@@ -80,6 +84,14 @@ file can stay public.
 **Raw 100 → course 8%,** split Basic 4% (B1–B5) + Technical 4% (T1–T5)
 (`labs/week08-midterm-written/README.md`, `slides/week08.md`).
 
+> **Known drift, 2026-12-13 — this table reflects the old 8%-only format.** The exam is now worth
+> **20% of the course** on a single written sitting (the separate Week 9 practical, previously 12%,
+> is cancelled — see `labs/week09-midterm-practical/README.md`). This item-by-item blueprint has
+> **not yet been redesigned** to add written coverage of the former practical's topics (threat-model/
+> scanner triage, Argon2id migration) or to say how many new items that adds — that is separate
+> exam-content work, not done as part of this schedule change. Treat the table above as the old
+> 8%-paper's shape only, not the current one.
+
 > **Known drift — do not use these as a source for this exam's current format.**
 > `course-plan-19weeks.md` (around line 16 and 91–92) and `instructor/exams/item-bank.md`'s own
 > "MIDTERM POOL (Weeks 1–6)" section still describe an entirely different, **obsolete four-section
@@ -113,21 +125,23 @@ file can stay public.
 - **⬚** Room, seating plan, number of sections/sittings, invigilator roster and printing arrangements
   are not recorded in this repository.
 
-## 4. The 165-minute block — logistics
+## 4. The 90-minute block — logistics
 
-`AGENDA.md` (*Exams: weeks 8, 9, 18 and 19*) budgets the written sitting as **145 min task block +
-20 min administration** inside the 09:05–11:50 slot; `exam.md`/`slides/week08.md` break the same slot
-down as **10 + 145 + 10**. Order of business follows the proctor deck:
+**Updated 2026-12-13:** the sitting moved to the official academic-calendar midterm slot, Tuesday
+5 January 2027, 14:00–15:30 (90 minutes total). The 165-minute / 10+145+10 breakdown below is the
+**old** written-only format and has not yet been re-budgeted for the shorter combined slot — that is
+part of the same not-yet-finalized exam-content work noted in §2. Order of business follows the
+proctor deck, adjusted for the new date:
 
 | Step | Action | Source |
 |---|---|---|
 | Before the clock | Seat the cohort; confirm which sitting form is being used; distribute papers | `slides/week08.md` |
 | Before the clock | State the duration, the closed-book rule and the integrity policy (no phones, no AI) aloud | `slides/week08.md`, presenter note: "Owner decision 18 Nov 2026: closed book; bring student ID card and pen" |
-| Before the clock | State the format: ten questions, five Basic + five Technical, 10 pts each, 100 raw, 8% of the course | `slides/week08.md`, slide *Format and time* |
+| Before the clock | State the format and current course weight (20%, written only) | `slides/week08.md`, slide *Format and time* |
 | Before the clock | State what is assessed and the biggest score-saver — explain the mechanism and give the fix, not just name the bug | `slides/week08.md`, slide *What is assessed* |
-| Clock starts | 145 min working/checking: suggested pace 12 min/question (120 min) + 25 min reserved to check all answers | `exam.md`; `slides/week08.md` |
+| Clock starts | Working/checking time — exact pacing not yet re-budgeted for the 90-minute combined slot | `exam.md`; `slides/week08.md` |
 | On the paper | Name, Student ID and Date fields are on the paper — check they are filled before collecting | `exam.md` header |
-| At collection | Collect papers; remind the cohort that Week 9 (Tuesday 29 December) is the four-station practical — also a paper, closed-book sitting, no computer | `slides/week08.md`, closing note |
+| At collection | Collect papers. There is no separate Week 9 practical sitting to remind the cohort about — it is cancelled | `slides/week08.md`, closing note |
 
 **Materials allowed.** Closed book throughout (`exam.md`: "This is a paper exam and closed book");
 bring a student ID card and a pen, blue or black; no notes, phone, calculator, computer or AI

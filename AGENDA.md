@@ -44,16 +44,25 @@ Tool-dependent times require preflight and prepared inputs. The budgets are plan
 
 The full mock banks remain optional practice. No thirteenth graded worksheet is created.
 
-## Exams: weeks 8, 9, 18 and 19
+## Exams: midterm (single written sitting), 18 and 19
+
+**Updated 2026-12-13:** the Week 9 individual practical is cancelled; its 12 course points moved
+into the Week 8 written exam, now a single 20-point sitting at the official academic-calendar slot
+(Tuesday 5 January 2027, 14:00–15:30, 90 minutes). Its internal task/administration split is not yet
+finalized, unlike the row below which still reflects the old two-sitting format.
 
 | Week | Mode | Task block | Administration | Course points |
 |---:|---|---:|---:|---:|
-| 8 | Individual midterm written | 145 | 20 | 8 |
-| 9 | Individual midterm practical | 145 | 20 | 12 |
+| 8 | Individual midterm written (old format — see note above) | 145 | 20 | 8 |
+| 9 | *Cancelled — merged into Week 8* | — | — | 12 |
 | 18 | Individual final written | 130 | 20 | 10 |
 | 19 | Team final practical, four bounded stations | 130 | 20 | 15 |
 
-The Week 8 and Week 9 midterms are closed-book paper exams in the 09:05–11:50 slot (165 minutes): 10 minutes of instructions, 145 for tasks and checking, 10 for collection. The final practical sitting uses 10 minutes to brief/check targets, 130 for tasks, and 10 for collection. Written sittings likewise reserve 20 minutes for administration. No project Q&A takes time from Week 19. CTFd dynamic points, first-blood and Houses XP remain engagement-only; use the fixed academic rubric and conversion.
+The final written (Week 18) and final practical (Week 19) sittings are unchanged: closed-book paper
+exams in the 09:05–11:50 slot (165 minutes): 10 minutes of instructions, 145 for tasks and checking
+(final practical: 10 to brief/check targets, 130 for tasks, 10 for collection). No project Q&A takes
+time from Week 19. CTFd dynamic points, first-blood and Houses XP remain engagement-only; use the
+fixed academic rubric and conversion.
 
 ## Week 16: formative project studio
 

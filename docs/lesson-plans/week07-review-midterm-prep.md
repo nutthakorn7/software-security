@@ -20,18 +20,18 @@ By the end of this week a student can:
 **Knowledge (K)**
 - K1 — Recall, without notes, the one-line core of each of Weeks 1–6 and name the CWE and OWASP 2025 category that goes with it.
 - K2 — State which of the six half-term topics is rehearsed by each of today's two practice checkpoints, and which four (threat modelling, tooling, cryptography, XSS) are reached today only by Jeopardy and Quiz 1, not by a checkpoint.
-- K3 — Describe the shape of both midterm papers — what the Week 8 written exam asks for and what the Week 9 practical asks for — well enough to plan revision time against it.
+- K3 — Describe the shape of the midterm paper — a single written exam covering all six weeks' topics — well enough to plan revision time against it.
 
 **Skills (P)**
 - P1 — Re-implement the Week 4 and Week 6 student-patch fixes unaided, from a fresh untouched copy, under the same two-function shape the real exam rewards (parameterize/validate; verify-then-authorize) — in class for the 70-minute block.
-- P2 — For each checkpoint, give the one-line root cause and fix, and name the CWE — exactly what `mock-ctf.md` asks for and what the Week 8/9 papers also reward.
+- P2 — For each checkpoint, give the one-line root cause and fix, and name the CWE — exactly what `mock-ctf.md` asks for and what the midterm paper also rewards.
 - P3 — Produce a one-page cheat sheet that is their own compression of the half-term, not a transcription of the slides.
 - P4 — Identify, honestly, which topics they cannot yet do unaided, and say so in the debrief.
 
 **Attitude (A)**
 - A1 — Work only against the supplied practice copies under [ETHICS.md](../../ETHICS.md) — this holds in a practice checkpoint exactly as it does in a graded one.
 - A2 — Treat the checkpoints as calibration rather than performance: an unsolved checkpoint found today is worth more than a solved one copied from a neighbour.
-- A3 — Practise writing the same fixes **by hand** as well — Week 9 is a paper exam with no computer.
+- A3 — Practise writing the same fixes **by hand** as well — the midterm is a paper exam with no computer.
 
 ## 2. Key ideas (the through-line)
 
@@ -48,8 +48,8 @@ cheapest place to discover that.
 ## 3. Prior knowledge and preparation
 
 - **Students, before class:** review Weeks 1–6 — slides, their own submitted worksheets, and the
-  CWE/OWASP list (`labs/week07-review-midterm-prep/README.md`). Bring the machine they will sit
-  Week 9 on, and confirm Docker still runs.
+  CWE/OWASP list (`labs/week07-review-midterm-prep/README.md`). Bring the machine they use for
+  today's checkpoints, and confirm Docker still runs.
 - **Instructor, before class — the two checkpoint images.** The checkpoints need only the Week 4 and
   Week 6 images already built in those weeks (`week04-injection-injection-lab:latest`,
   `kosen-swsec-week06:local`) — no live server, no port, and no network access at class time; the
@@ -82,11 +82,11 @@ cheapest place to discover that.
 | 6 | Authentication, sessions & access control | JWT verification + ownership patch (`student_patch.py`) | authentication ≠ authorisation; IDOR; `alg:none`; weak HMAC secret; `exp`/`aud` | **Checkpoint 2**; Jeopardy (*Auth & Access*); Quiz 1 Part C |
 
 **Coverage gap to name out loud.** Today's two practice checkpoints are drawn from Weeks 4 and 6
-only — the same two weeks whose student-patch shape the Week 9 practical's Stations C and D rehearse
-directly. Weeks 1, 2, 3 and 5 are **not** re-tested by a checkpoint today; they are carried by
-Jeopardy and Quiz 1, and Weeks 1, 2 and 3 are also examined directly in the **Week 9 practical**
-(Stations A and B). A student who revises only from today's two checkpoints will walk into Week 9
-having skipped two of its four stations.
+only — the same two weeks whose student-patch shape the former Stations C and D rehearsed directly
+(the hands-on practical sitting is cancelled; see §7.2). Weeks 1, 2, 3 and 5 are **not** re-tested by
+a checkpoint today; they are carried by Jeopardy and Quiz 1. All six weeks are examined directly in
+the single written midterm exam. A student who revises only from today's two checkpoints will walk
+into the exam having skipped half of its scope.
 
 ## 5. Session run-sheet — 150 min
 
@@ -156,7 +156,8 @@ a correct patch passes cleanly, with no server, no port and no network access ne
 
 Before either edit, the command prints `FAILED`; after a correct patch, `OK`. For each checkpoint a
 student records: the diff, the exact command and result, the root cause (the trust boundary crossed),
-one legitimate and one attack control, and one limit — the same shape of evidence Week 9 rewards.
+one legitimate and one attack control, and one limit — the same shape of evidence the midterm exam
+rewards.
 
 **No infrastructure risk today.** Unlike a live-exploit lab, these checkpoints need no target server,
 no published port and no network access, so there is no port clash to brief and no image to pre-pull
@@ -164,12 +165,12 @@ beyond what Weeks 4 and 6 already built. If a student's image is missing, `mock-
 the one-line fix: rebuild in the real lab folder while online.
 
 **If a checkpoint is solved early.** Point the student at writing the same fix again **on paper**,
-without the computer — direct rehearsal for Week 9, which is a closed-book paper exam.
+without the computer — direct rehearsal for the midterm, which is a closed-book paper exam.
 
 ### 5.4 Debrief — 2:00–2:25, Save evidence — 2:25–2:30
 
 Run §6's misconception list against the room ("hands up who is shaky on this one") and drill the two
-or three that draw the most hands, then give the Week 8/9 logistics from §7. Close by collecting or
+or three that draw the most hands, then give the midterm logistics from §7. Close by collecting or
 sighting the one-page cheat sheet, then let students note their own personal revision list in the
 final 5 minutes.
 
@@ -194,22 +195,26 @@ because the naive version was wrong under reproduction.
 
 ## 7. Exam preparation
 
-### 7.1 Week 8 — written, 165-minute slot, 8% of the course
+### 7.1 Midterm Exam — written only, 90-minute slot, 20% of the course
 
-Closed-book paper exam. Per `labs/week08-midterm-written/README.md`: **10 minutes** of
-administration + **145 minutes** of working/checking + **10 minutes** of collection (165 minutes
-total). The current specimen paper (`exam.md`) has **ten questions**, raw 100 split **Basic 50 /
-Technical 50**, contributing 8% of the course. Scope: Weeks 1–6 — threat modeling, tooling,
-application crypto misuse/migration, injection, XSS, and authentication/authorization. Bring a
-student ID card and a pen; no notes, phone, calculator, computer or AI. The real paper is handed out
-on the day; the specimen is practice only.
+**Updated 2026-12-13: the separate Week 9 individual practical sitting is cancelled.** The midterm
+is now a single written, closed-book paper exam: **Tuesday 5 January 2027, 14:00–15:30** (90
+minutes, the official academic-calendar slot), worth **20% of the course** (previously 8% written +
+12% practical — the practical's 12% moves into this written exam). Scope: Weeks 1–6 — threat
+modeling, tooling, application crypto misuse/migration, injection, XSS, and
+authentication/authorization — unchanged from the old written paper's scope, which already covered
+all six weeks. Bring a student ID card and a pen; no notes, phone, calculator, computer or AI. The
+real paper is handed out on the day. **Not yet decided:** the exact question count/format for the
+combined 20% paper — the old 10-question written specimen (`labs/week08-midterm-written/exam.md`)
+and the four practical stations below covered overlapping scope through different formats (written
+answer vs. hands-on paper task), and merging them into one sitting is separate exam-content work,
+not done as part of this schedule change.
 
-### 7.2 Week 9 — practical, 165-minute slot, 12% of the course
+### 7.2 Cancelled — Week 9 individual practical
 
-**Individual, closed-book paper exam** — not a computer exam and not a hosted CTF. Per
-`labs/week09-midterm-practical/README.md`: **10 minutes** of instructions + **145 minutes** on four
-stations (about 130 on the stations, 15 to check) + **10 minutes** of collection. **Four stations
-(A–D), 25 points each, 100 raw = 12% of the course:**
+The four-station hands-on paper practical described below is **cancelled** (owner decision,
+2026-12-13); its topics are assessed in the single written exam in §7.1 instead, not as separate
+hands-on stations. Kept here for reference only — this content no longer runs:
 
 | Station | Topic | Minutes |
 |---|---|---:|
@@ -218,42 +223,41 @@ stations (about 130 on the stations, 15 to check) + **10 minutes** of collection
 | C | Parameterized SQL / safe argv (Week 4) | 30 |
 | D | Login token verification and object ownership (Week 6) | 30 |
 
-Students get printed code, scanner results and test output, and write their analysis, their fix as
-code, and their test results **by hand**. Week 5 is not on the practical.
+(Previously: students got printed code, scanner results and test output, and wrote their analysis,
+fix as code, and test results by hand. Week 5 was not on the practical.)
 
 ### 7.3 What today's checkpoints do *not* cover — say this explicitly
 
-Today's two checkpoints map directly onto Week 9's Stations **C** and **D** only — the same two
-functions, the same shape of evidence. They do **not** touch Stations A or B at all.
+Today's two checkpoints map directly onto the former Stations **C** and **D** only — the same two
+functions, the same shape of evidence. They do **not** touch the former Stations A or B at all.
 
-| | Today's checkpoints | Week 9 |
+| | Today's checkpoints | Full midterm scope |
 |---|---|---|
-| Stations covered | C (W4), D (W6) only | A (W1–2), B (W3), C (W4), D (W6) — all four |
-| Medium | Computer, real Docker checker | Paper — write code and tests by hand, no computer |
-| Targets | Your own practice copy, local Docker | Printed code, scanner results and test output |
+| Topics covered | C (W4), D (W6) only | A (W1–2), B (W3), C (W4), D (W6) — all four, now all written |
+| Medium | Computer, real Docker checker | Written paper, closed book, no computer |
+| Targets | Your own practice copy, local Docker | The exam paper itself |
 | Working | Individual | Individual |
 | Hints | None — same as the exam | None |
-| Stakes | Ungraded, practice | 100 pts, 12% of the course |
+| Stakes | Ungraded, practice | 20% of the course |
 
-Anyone who finishes both checkpoints early should revise Weeks 1, 2 and 3 for Stations A and B, which
-nothing today rehearses directly.
+Anyone who finishes both checkpoints early should revise Weeks 1, 2 and 3 for the former Stations A
+and B's topics, which nothing today rehearses directly.
 
 ### 7.4 Logistics to read out in the debrief
 
 `slides/week07.md`'s closing note asks for the exam logistics to be stated in this session:
 
-- Week 8 (written) — Tuesday 22 December 2026, 09:05–11:50, usual classroom.
-- Week 9 (practical) — Tuesday 29 December 2026, 09:05–11:50, usual classroom.
+- Midterm Exam (written only) — Tuesday 5 January 2027, 14:00–15:30, usual classroom. No separate
+  practical sitting.
 - What to bring: student ID card, a pen (blue or black). No computer, phone, notes, calculator or AI.
-- Whether the cheat sheet is admitted to the Week 8 written exam: the instructor's decision,
-  announced today.
+- Whether the cheat sheet is admitted to the midterm exam: the instructor's decision, announced
+  today.
 
 ### 7.5 Deliverable — the one-page cheat sheet
 
 Each student submits their own one-page cheat sheet. Building it *is* the studying — the compression
 is the learning, which is why it must not be a shared file. Whether it may be carried into the
-Week 8 written exam is the instructor's decision, announced today so students build the right
-artefact.
+midterm exam is the instructor's decision, announced today so students build the right artefact.
 
 ## 8. Assessment for this week
 
@@ -263,11 +267,11 @@ artefact.
 | Two practice checkpoints | Diff + command + result recorded per checkpoint | P1, P2, A1 | **Ungraded** — practice only |
 | Security Jeopardy | Team points | K1 | Non-graded engagement (Houses); CTFd Awards if the scoreboard is running |
 | One-page cheat sheet | The sheet | P3 | Not separately marked — a study aid |
-| Debrief self-assessment | Named weak areas | P4, A2 | Formative — feeds the instructor's Week 8/9 support list |
+| Debrief self-assessment | Named weak areas | P4, A2 | Formative — feeds the instructor's midterm support list |
 
 There is **no worksheet** for Week 7: the lab folder holds `README.md` and `mock-ctf.md` only, and
-the week carries none of the 12 graded worksheets. The graded midterm follows in Weeks 8–9 (20% of
-the course mark, course specification §4).
+the week carries none of the 12 graded worksheets. The graded midterm follows (single written exam,
+Tue 5 Jan 2027, 20% of the course mark, course specification §4).
 
 ## 9. Materials
 
@@ -276,7 +280,8 @@ the course mark, course specification §4).
 - Slides: `slides/week07.md`
 - Checkpoint targets: `labs/week04-injection` and `labs/week06-authn-authz` only (their already-built
   images: `week04-injection-injection-lab:latest`, `kosen-swsec-week06:local`)
-- What comes next: `labs/week08-midterm-written/` · `labs/week09-midterm-practical/`
+- What comes next: `labs/week08-midterm-written/` (the single midterm exam) — `labs/week09-midterm-practical/`
+  is cancelled, kept only for reference
 - Instructor-only (git-ignored): `instructor/CTFd-SETUP.md` (scoreboard, Houses, Awards),
   the item banks under `instructor/exams/` and `instructor/quizzes/`, and the formative key
   `instructor/exams/kosen-02005094/week07-review-key.md`

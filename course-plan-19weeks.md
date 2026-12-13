@@ -13,7 +13,7 @@
 | **Unit A — Foundations** | 1–3 | Mindset, SDLC tooling, crypto |
 | **Unit B — Web App Security** | 4–6 | Injection, XSS, Authn/Access |
 | **🔁 Reflection & Review** | **7** | Consolidate Wk 1–6, mock CTF, exam prep |
-| **📝 MIDTERM** | **8–9** | Wk8 = written concepts · Wk9 = hands-on CTF practical |
+| **📝 MIDTERM** | **8–9** | One written exam, Tuesday 5 January 2027 14:00–15:30 (20%); no separate hands-on practical |
 | **Unit C — Systems & Modern Stack** | 10–16 | API, memory safety, supply chain, cloud, AI/LLM, DevSecOps, capstone |
 | **🔁 Reflection & Review** | **17** | Consolidate Wk 10–16, mock CTF, exam prep |
 | **📝 FINAL EXAM** | **18–19** | Wk18 = written (cumulative, emphasis Wk10–16) · Wk19 = capstone CTF tournament + project demos |
@@ -89,8 +89,9 @@ AI-resilient structure (see [AGENDA.md](AGENDA.md) for time-boxing):
 - **Deliverable:** each student submits a one-page "cheat sheet" (allowed into the exam if you choose open-note).
 
 ## 📝 Weeks 8–9 — MIDTERM
-- **Week 8 — Written exam (closed-book paper exam):** ten questions, Basic B1–B5 (trust boundaries/STRIDE, SAST/secret-scan/SCA triage, hashing vs. encryption vs. encoding, CWE classification, authN/authZ + least privilege) and Technical T1–T5 (SQL injection fix, command-injection-safe design, XSS output encoding, JWT verification + ownership checks, legacy-hash migration), 10 points each = 100. 165-minute slot = 10 + 145 + 10.
-- **Week 9 — Individual practical (closed-book paper exam):** four stations (threat model and scanner triage, password-record migration, injection fix, JWT and object ownership) answered by hand on printed code and test output; 165-minute slot = 10 + 145 + 10; 4 × 25 = 100 points. No flags and no computers.
+- **Midterm Exam — written only (closed-book paper exam):** Tuesday 5 January 2027, 14:00–15:30 (90 minutes), worth 20% of the course. The separate individual hands-on practical sitting is cancelled; its 12% moved into this written exam (previously 8% written + 12% practical).
+- Scope unchanged: Weeks 1–6 — threat modeling/STRIDE, tooling (SAST/secret-scan/SCA triage), crypto misuse/hashing migration, injection, XSS, authN/authZ and object ownership.
+- Exact question count/format for the combined 20% paper is not yet finalized — see the instructor exam-content note for this change.
 - *Covers Weeks 1–6.*
 
 ---
@@ -155,7 +156,7 @@ AI-resilient structure (see [AGENDA.md](AGENDA.md) for time-boxing):
 | Component | Weight |
 |---|---|
 | Weekly lab worksheets (13 graded) *(individual)* | 30% |
-| Midterm — Wk 8 written + Wk 9 CTF practical *(individual)* | 20% |
+| Midterm — single written exam, Tue 5 Jan 2027 *(individual)* | 20% |
 | Final — Wk 18 written *(individual)* + Wk 19 capstone CTF *(team)* | 25% |
 | Term project — secure build + threat model + remediation report *(team of 2–3)* | 15% |
 | Weekly quizzes (drop lowest 1–2) + participation / **Houses** leaderboard | 10% |

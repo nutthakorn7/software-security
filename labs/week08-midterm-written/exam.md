@@ -1,8 +1,8 @@
 # Midterm written — current KOSEN specimen A
 
-**Course: Software Security 2 (02005094) · Week 8 · Tuesday 22 December 2026, 09:05–11:50 · 165-minute class slot: 10 minutes administration + 145 minutes working/checking + 10 minutes collection.**
+**Course: Software Security 2 (02005094) · Midterm Exam · Tuesday 5 January 2027, 14:00–15:30 (90-minute slot).** The separate individual practical sitting is cancelled; the exam now counts **20%** of the course (previously 8% written + 12% practical). **This specimen below still shows the old 8%-only, ten-question format** — it has not yet been redesigned for the combined 20% paper; treat its content as practice on scope only, not on the current question count or point split.
 
-**Raw 100: Basic 50 + Technical 50. Course weight: 8% (4 Basic + 4 Technical).** Covers Weeks 1–6.
+**Raw 100: Basic 50 + Technical 50 (old format, pending update).** Covers Weeks 1–6.
 
 Name: __________________ Student ID: ______________ Date: ___________
 
