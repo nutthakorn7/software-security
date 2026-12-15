@@ -204,11 +204,9 @@ minutes, the official academic-calendar slot), worth **20% of the course** (prev
 modeling, tooling, application crypto misuse/migration, injection, XSS, and
 authentication/authorization — unchanged from the old written paper's scope, which already covered
 all six weeks. Bring a student ID card and a pen; no notes, phone, calculator, computer or AI. The
-real paper is handed out on the day. **Not yet decided:** the exact question count/format for the
-combined 20% paper — the old 10-question written specimen (`labs/week08-midterm-written/exam.md`)
-and the four practical stations below covered overlapping scope through different formats (written
-answer vs. hands-on paper task), and merging them into one sitting is separate exam-content work,
-not done as part of this schedule change.
+real paper is handed out on the day. **Format (fixed 2026-12-15):** 5 written items × 20 points,
+one per topic area (Weeks 1–2, 3, 4, 5, 6), answers written on the paper in English or Thai — see
+the format guide and sample item in `labs/week08-midterm-written/exam.md`.
 
 ### 7.2 Cancelled — Week 9 individual practical
 

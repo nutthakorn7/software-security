@@ -91,7 +91,7 @@ AI-resilient structure (see [AGENDA.md](AGENDA.md) for time-boxing):
 ## 📝 Weeks 8–9 — MIDTERM
 - **Midterm Exam — written only (closed-book paper exam):** Tuesday 5 January 2027, 14:00–15:30 (90 minutes), worth 20% of the course. The separate individual hands-on practical sitting is cancelled; its 12% moved into this written exam (previously 8% written + 12% practical).
 - Scope unchanged: Weeks 1–6 — threat modeling/STRIDE, tooling (SAST/secret-scan/SCA triage), crypto misuse/hashing migration, injection, XSS, authN/authZ and object ownership.
-- Exact question count/format for the combined 20% paper is not yet finalized — see the instructor exam-content note for this change.
+- Format: 5 written items × 20 points (Basic 50 + Technical 50), answers written on the paper in English or Thai — see `labs/week08-midterm-written/exam.md`.
 - *Covers Weeks 1–6.*
 
 ---
