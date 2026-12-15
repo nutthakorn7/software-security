@@ -201,8 +201,9 @@ presenter notes.
   minor syntax slip but the right bound-value idea. Decide each such class of answer **once**, write
   the ruling in the margin of your working copy of the key, and apply it to every script.
 - **Score entry.** Enter the mark against **Midterm** in the gradebook; `instructor/GRADEBOOK.md`
-  computes **Midterm % = average of W8 and W9**, so this paper is half of the 20% midterm component
-  (`docs/course-specification.md`, assessment table: "Midterm written / practical | 8 / 12").
+  computes **Midterm % = the written score alone**, so this paper is the whole 20% midterm component.
+  The Week 9 practical was cancelled on 2026-12-13 and its 12% moved into this paper; leave the
+  `Midterm CTF` column blank.
 - **⬚** Grading scale / letter-grade boundaries (institutional).
 
 ## 8. After the exam — item analysis
@@ -238,7 +239,7 @@ it is recorded.
 
 | Instrument | Evidence | Outcome | Weight |
 |---|---|---|---|
-| Midterm written paper, items B1–B5 / T1–T5 | The script, 100 pts | K1–K5, P1–P5, A1–A2 | Half of the 20% midterm component (`instructor/GRADEBOOK.md`: Midterm % = average of W8, W9) |
+| Midterm written paper, items B1–B5 / T1–T5 | The script, 100 pts | K1–K5, P1–P5, A1–A2 | The whole 20% midterm component (`instructor/GRADEBOOK.md`: Midterm % = the written score alone) |
 | Invigilation record + seating record | Sitting conditions, form sat, incidents | A3 | Integrity control, not a mark |
 | Item analysis (§8) | Per-item performance | Course-level, not student-level | Feeds the current KOSEN instruments and the Week 17 review |
 
