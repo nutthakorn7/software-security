@@ -3,6 +3,15 @@ marp: true
 theme: default
 paginate: true
 header: "Software Security · Week 6"
+style: |
+  section.pic { padding: 58px 36px 12px; }
+  section.pic h2 { font-size: 30px; margin: 0 0 4px; }
+  section.pic img { height: 565px; width: auto; }
+  section.fit22 { font-size: 22px; }
+  section.fit22 td, section.fit22 th { padding: 5px 10px; }
+  section.fit20 { font-size: 20px; }
+  section.fit20 td, section.fit20 th { padding: 2px 10px; }
+  section.fit20 code { font-size: 0.85em; }
 ---
 
 # Week 6
@@ -75,21 +84,21 @@ login  →  token  →  3 parts  →  signature  →  server checks  →  attack
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## A1 · The login flow
 
-![h:565 Seven steps: the browser logs in with POST /login, the server checks the password and signs {sub: alice} with its secret, returns the token, the browser keeps it and sends it as Authorization: Bearer on every later request, and the server verifies the signature and reads sub = alice. The server stores nothing between requests; the token is the memory, so it must be impossible to forge.](img/jwt-login-flow.svg)
+![Seven steps: the browser logs in with POST /login, the server checks the password and signs {sub: alice} with its secret, returns the token, the browser keeps it and sends it as Authorization: Bearer on every later request, and the server verifies the signature and reads sub = alice. The server stores nothing between requests; the token is the memory, so it must be impossible to forge.](img/jwt-login-flow.svg)
 
 <!-- A1, ~4 min. Walk the arrows top to bottom. Key idea: there is NO session table on the server. The token carries the identity, and the only thing that makes it trustworthy is the signature. Everything that follows (alg:none, weak secret, exp, aud) is a way to break that one promise. Values: POST /login with alice/alicepw returns 200 and a token; GET /api/orders/1 returns 200 {item: Laptop, owner: alice, total: 1200}. -->
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## A2 · A token has three parts
 
-![h:565 A real token from the lab split into header, payload and signature. The header and payload are base64url encoded JSON that anyone can decode; the signature is 32 bytes of HMAC-SHA256 made with the secret.](img/jwt-anatomy.svg)
+![A real token from the lab split into header, payload and signature. The header and payload are base64url encoded JSON that anyone can decode; the signature is 32 bytes of HMAC-SHA256 made with the secret.](img/jwt-anatomy.svg)
 
 <!-- A2, ~4 min. The token is the real vulnerable-app token for alice, shown as its three parts (header . payload . signature): eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 . eyJzdWIiOiJhbGljZSJ9 . c3brGQkxoiCgrl5LGiV0go9qgN0MtrdnDBCCfJ45f_Q. Header decodes to {"alg":"HS256","typ":"JWT"}, payload to {"sub":"alice"}. The signature is 32 bytes (hex 7376eb190931a220a0ae5e4b1a2574828f6a80dd0cb6b7670c10827c9e397ff4). Stress: base64url is NOT encryption. Never put secrets in the payload. -->
 
@@ -117,7 +126,7 @@ python3 -c "import base64;print(base64.urlsafe_b64decode('eyJzdWIiOiJhbGljZSJ9')
 
 ## A4 · The claims you will meet
 
-<style scoped>section{font-size:22px} td,th{padding:5px 10px}</style>
+<!-- _class: fit22 -->
 
 | Claim | Means | In the lab | The server must |
 |---|---|---|---|
@@ -132,11 +141,11 @@ python3 -c "import base64;print(base64.urlsafe_b64decode('eyJzdWIiOiJhbGljZSJ9')
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## A5 · How the signature works
 
-![h:565 At login the server runs HMAC-SHA256 over header.payload with its secret to make the signature. On every request it runs HMAC-SHA256 again and compares. If an attacker edits the payload to sub bob and keeps the old signature, the recomputed value differs and the server answers 401.](img/jwt-signature.svg)
+![At login the server runs HMAC-SHA256 over header.payload with its secret to make the signature. On every request it runs HMAC-SHA256 again and compares. If an attacker edits the payload to sub bob and keeps the old signature, the recomputed value differs and the server answers 401.](img/jwt-signature.svg)
 
 <!-- A5, ~5 min. Real result: with alice's token, replacing the payload with {"sub":"bob"} but keeping alice's signature gave 401 invalid token (Flask 3.1.2 / PyJWT 2.15.1, run locally on 2026-12-16). Recomputing HMAC-SHA256('secret', header.payload) in Python reproduces alice's signature exactly (checked: equal = True). Punch line: to make a valid token for bob the attacker needs the secret. Everything in A6-A7 is about getting around that. -->
 
@@ -157,21 +166,21 @@ jwt-forge
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## A6 · Attack 1: alg:none
 
-![h:565 The attacker writes a header with alg none, a payload with sub bob and no signature. The vulnerable server skips verification when alg is none and returns bob's order with the flag; the fixed server only allows HS256 and answers 401.](img/jwt-attack-none.svg)
+![The attacker writes a header with alg none, a payload with sub bob and no signature. The vulnerable server skips verification when alg is none and returns bob's order with the flag; the fixed server only allows HS256 and answers 401.](img/jwt-attack-none.svg)
 
 <!-- A6, ~4 min. Real values: forged token (header . payload . empty signature) eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0 . eyJzdWIiOiJib2IifQ .  sent to /api/orders/2 on the vulnerable app returned 200 with bob's order; the same token on the fixed app returned 401. On /api/admin a forged sub=admin none token returned 200 and the JWT flag on the vulnerable app; the fixed app returned 401. Say it plainly: the server read the attacker's own header and obeyed it. -->
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## A7 · Attack 2: a weak secret
 
-![h:565 The attacker guesses the HMAC secret offline from a word list; secret matches on guess 6. With the secret they sign any payload, so the vulnerable server accepts sub bob with 200. The fixed server uses a random 32-byte secret and answers 401.](img/jwt-attack-weak-secret.svg)
+![The attacker guesses the HMAC secret offline from a word list; secret matches on guess 6. With the secret they sign any payload, so the vulnerable server accepts sub bob with 200. The fixed server uses a random 32-byte secret and answers 401.](img/jwt-attack-weak-secret.svg)
 
 <!-- A7, ~5 min. Measured here: the secret 'secret' was found on guess 6 of a word list; plain Python on one core did about 985,507 guesses per second. No request ever reaches the server, so rate limiting and logs cannot help. Forged weak-secret token for bob returned 200 on the vulnerable app and 401 on the fixed app. The fixed app reads JWT_SECRET from the environment, or generates 32 random bytes (64 hex characters). -->
 
@@ -216,11 +225,11 @@ jwt.decode(token, SECRET, algorithms=["HS256"],
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## A9 · What the fixed server checks every time
 
-![h:565 The fixed server checks the algorithm is allowed, the signature matches, sub exp and aud are present, exp is in the future and aud is our app. Any failure is a 401. After Gate 1 passes, Gate 2 asks whether the order belongs to the user: if not, 403.](img/jwt-server-checks.svg)
+![The fixed server checks the algorithm is allowed, the signature matches, sub exp and aud are present, exp is in the future and aud is our app. Any failure is a 401. After Gate 1 passes, Gate 2 asks whether the order belongs to the user: if not, 403.](img/jwt-server-checks.svg)
 
 <!-- A9, ~4 min. This is the fixed current_user() from solution_app.py drawn as a flow: jwt.decode(token, SECRET, algorithms=['HS256'], audience=AUD, options={'require': ['sub','exp','aud']}). Every red exit is a real 401 the students will see in student_checks.py. Gate 2 is the ownership check, covered next in Part B. One check in one place covers every endpoint. -->
 
@@ -261,7 +270,7 @@ object IDs  →  one request, two gates  →  how to test  →  why random IDs f
 
 ## B1 · Where object IDs hide
 
-<style scoped>section{font-size:20px} td,th{padding:2px 10px} code{font-size:0.85em}</style>
+<!-- _class: fit20 -->
 
 | Where | Example |
 |---|---|
@@ -281,11 +290,11 @@ object IDs  →  one request, two gates  →  how to test  →  why random IDs f
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## B2 · IDOR step by step
 
-![h:565 alice logs in, reads her own order 1, then changes only the number to order 2 with the same genuine token. The server checks the token but never asks whether order 2 is alice's, so the vulnerable app returns bob's order and the flag. The fixed app compares owner and user and answers 403.](img/idor-flow.svg)
+![alice logs in, reads her own order 1, then changes only the number to order 2 with the same genuine token. The server checks the token but never asks whether order 2 is alice's, so the vulnerable app returns bob's order and the flag. The fixed app compares owner and user and answers 403.](img/idor-flow.svg)
 
 <!-- B2, ~4 min. Real responses (Flask 3.1.2 / PyJWT 2.15.1, run locally on 2026-12-16): GET /api/orders/1 -> 200 {"item": "Laptop", "owner": "alice", "total": 1200}; GET /api/orders/2 with the same token -> 200 {"item": "Phone", "note": "FLAG{idor_demo}", "owner": "bob", "total": 800}; fixed app -> 403. This is the IDOR Treasure Hunt the lab asks for. Emphasize: alice's token is genuine, so this is an authorization failure, not an authentication one. -->
 
@@ -307,7 +316,7 @@ GET /api/orders/2   → someone else's  😱
 
 ## B3 · How to test for IDOR
 
-<style scoped>section{font-size:20px} td,th{padding:2px 10px} code{font-size:0.85em}</style>
+<!-- _class: fit20 -->
 
 1. Use **two accounts** (alice and bob). Log in as alice
 2. Do an action on **her** object, then repeat the request with **bob's** object ID
@@ -374,11 +383,11 @@ def get_order(oid):
 
 ---
 
-<style scoped>section{padding:58px 36px 12px} h2{font-size:30px;margin:0 0 4px}</style>
+<!-- _class: pic -->
 
 ## B5 · Two gates, four worlds
 
-![h:565 A grid with Gate 1 (token check) broken or fixed against Gate 2 (ownership check) missing or present. Only when both are fixed do alice's attempt on order 2 and the forged tokens both fail. Fixing one gate leaves the other attack open.](img/gates-four-worlds.svg)
+![A grid with Gate 1 (token check) broken or fixed against Gate 2 (ownership check) missing or present. Only when both are fixed do alice's attempt on order 2 and the forged tokens both fail. Fixing one gate leaves the other attack open.](img/gates-four-worlds.svg)
 
 <!-- B5, ~4 min. All four cells are real: the vulnerable app, the vulnerable app with only the ownership check added, the fixed app with only the ownership check removed, and the fixed app (Flask 3.1.2 / PyJWT 2.15.1, run locally on 2026-12-16). Results: both broken -> alice 200 and forged bob 200; ownership only -> alice 403 but forged bob 200; token check only -> forged 401 but alice 200; both fixed -> 403 and 401. This is why the worksheet grades both fixes separately. -->
 
