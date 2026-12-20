@@ -235,6 +235,27 @@ jwt.decode(token, SECRET, algorithms=["HS256"],
 
 ---
 
+<!-- _class: fit20 -->
+
+## A10 · One shared secret, many services
+
+The lab app and a clubs app share **one** HS256 secret. The clubs app is broken into and its copy leaks. Real checks (PyJWT 2.15.1, run locally 2026-12-21):
+
+| Setup | Attacker has | Forged token (sub alice, right `aud`, valid `exp`) |
+|---|---|---|
+| One shared secret | the clubs app's copy | **accepted** |
+| A separate secret per service | that one secret | **401** invalid signature |
+| RS256: one issuer signs, services hold the public key | the public key | **401** (cannot sign) |
+
+- HS256 is **symmetric**: whoever can verify a token can also **sign** one
+- `aud` and `exp` do not help: the attacker writes them too
+- Fix by design: a **separate secret per service**, or **asymmetric signing** (RS256 / EdDSA)
+- Pin the algorithm on the verifier (`algorithms=["RS256"]`)
+
+<!-- A10, ~3 min. Real results, run locally on 2026-12-21 with PyJWT 2.15.1 and cryptography: with a shared HS256 secret a token forged by the holder of the leaked copy (sub alice, aud of the target app, exp in 15 minutes) is accepted; with a different secret per service the same forged token gets InvalidSignatureError; with RS256 and a public key on the verifier a token signed with the attacker's own RSA key gets InvalidSignatureError, and PyJWT even refuses to build an HS256 token from the public key text (InvalidKeyError). Bridge from A8: exp and aud limit where a stolen token works, but they cannot stop someone who holds the signing key. This closes the gap behind midterm item 5b (leaked shared secret, design change). Keep the example neutral: do not reuse the exam's service names. -->
+
+---
+
 ## JWT forgery in one picture
 
 ![A JWT is header.payload.signature in base64url: the header and payload are readable and editable by anyone, only the signature is a seal. Two forgeries: alg:none sets an empty signature and a vulnerable server skips the check and accepts sub:admin; a weak secret lets the attacker re-sign sub:admin so the signature verifies. The fix pins algorithms to HS256, uses a strong secret, and requires exp and aud, so both forged tokens return 401 — and because the check lives in current_user it covers every endpoint at once.](img/jwt-signed-not-sealed.svg)
