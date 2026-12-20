@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |
-| **Week / date** | 7 · Tuesday 15 December 2026, 09:05–11:50 |
+| **Week / date** | 7 · Tuesday 22 December 2026, 09:05–11:50 |
 | **Contact time** | 150 min, one continuous block (`AGENDA.md`, *Review weeks 7 and 17*): cumulative quiz 30 + Jeopardy 20 + two practice checkpoints 70 (35 each) + debrief/logistics 25 + save evidence 5 |
 | **Lab folder** | `labs/week07-review-midterm-prep` — `README.md`, `mock-ctf.md` |
 | **Slides** | `slides/week07.md` |
@@ -291,7 +291,7 @@ Tue 5 Jan 2027, 20% of the course mark, course specification §4).
 | Risk | Mitigation |
 |---|---|
 | **A student runs the checkpoint checker against their real `wk04`/`wk06` lab folder instead of a practice copy.** Their already-finished work would pass instantly, teaching nothing | Walk the room confirming students ran the `git archive ... ~/practice` step first; `mock-ctf.md` itself flags this ("if a check below passes before you have changed anything, ask your instructor") |
-| **The Week 7 portal quiz assessment does not exist yet.** `README.md` and the slides both point students to `learn.zcr.ai/quiz` | Confirm it is created well before 15 December, the same lead time other weeks' assessments get |
+| **The Week 7 portal quiz assessment does not exist yet.** `README.md` and the slides both point students to `learn.zcr.ai/quiz` | Confirm it is created well before 22 December, the same lead time other weeks' assessments get |
 | **The Jeopardy board does not exist until someone makes it.** Nothing ships in the repo; if it is not prepared, the 20-min Jeopardy block has no content | Build the 6 × 5 board plus the Final Jeopardy wager beforehand from the item banks in `instructor/`. Fallback if unprepared: run a cold-call recap of the revision map from `slides/week07.md` and extend the checkpoint block |
 | **The CTFd scoreboard may not be up.** Jeopardy points have nowhere to land without it | Tally on the whiteboard and enter CTFd Awards afterwards (`instructor/CTFd-SETUP.md` §6). Nothing today is graded on those points, so a missing scoreboard costs energy, not marks |
 | **A student's Week 4 or Week 6 image is missing or was pruned.** `docker run` then reports the image missing | `mock-ctf.md`'s own fallback: rebuild it in the real lab folder while online (`docker compose build` in `labs/week04-injection` or `labs/week06-authn-authz`) |
