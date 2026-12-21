@@ -4,12 +4,20 @@
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |
 | **Week / date** | 7 · Tuesday 22 December 2026, 09:05–11:50 |
-| **Contact time** | 150 min, one continuous block (`AGENDA.md`, *Review weeks 7 and 17*): cumulative quiz 30 + Jeopardy 20 + two practice checkpoints 70 (35 each) + debrief/logistics 25 + save evidence 5 |
+| **Contact time** | 150 min, one continuous block. **Revised 2026-12-21 (owner):** setup 10 + one full practice midterm 90 + self-check against the answer outline 25 + debrief of the most-missed items 20 + hand in 5. The quiz, Jeopardy and the two lab checkpoints are no longer run in class |
 | **Lab folder** | `labs/week07-review-midterm-prep` — `README.md`, `mock-ctf.md` |
 | **Slides** | `slides/week07.md` |
 | **Type** | Review — **no new content**. Consolidates Weeks 1–6 |
 | **Standards consolidated** | OWASP 2025 **A01** Broken Access Control · **A02** Security Misconfiguration · **A04** Cryptographic Failures · **A05** Injection · **A06** Insecure Design · **A07** Authentication Failures · CWE-501, 798, 489, 327, 916, 330, 89, 78, 434, 79, 352, 1004, 639, 287, 347, 321 |
 | **CLOs addressed** | **CLO1–CLO4** (course specification §6, week 7 row) |
+
+
+> **Revised 2026-12-21 (owner decision).** The 22 Dec class is one full **practice midterm**:
+> 5 items × 20 points, 90 minutes, pen only, closed book, on paper, in the format of the real written exam
+> (instructor files: `instructor/exams/kosen-02005094/mock/`, never posted). There is **no quiz** this week.
+> Sections 5.1–5.3 (quiz, Jeopardy, two checkpoints) are kept as the earlier design and are **not run in
+> class**; the two checkpoints in `mock-ctf.md` are optional self-study before 5 Jan. Section 5 below
+> is the run-sheet to use. Objectives K2 and P1 and sections 8–11 are adjusted accordingly.
 
 ---
 
@@ -19,11 +27,11 @@ By the end of this week a student can:
 
 **Knowledge (K)**
 - K1 — Recall, without notes, the one-line core of each of Weeks 1–6 and name the CWE and OWASP 2025 category that goes with it.
-- K2 — State which of the six half-term topics is rehearsed by each of today's two practice checkpoints, and which four (threat modelling, tooling, cryptography, XSS) are reached today only by Jeopardy and Quiz 1, not by a checkpoint.
+- K2 — Say, after the practice midterm, which of the six half-term topics they could not yet answer on paper (the practice paper covers all six weeks, including threat modelling, tooling, cryptography and XSS).
 - K3 — Describe the shape of the midterm paper — a single written exam covering all six weeks' topics — well enough to plan revision time against it.
 
 **Skills (P)**
-- P1 — Re-implement the Week 4 and Week 6 student-patch fixes unaided, from a fresh untouched copy, under the same two-function shape the real exam rewards (parameterize/validate; verify-then-authorize) — in class for the 70-minute block.
+- P1 — Answer a full five-item paper (Basic and Technical parts) unaided, on paper, in 90 minutes. Optionally, at home, redo the Week 4 and Week 6 student-patch fixes from a fresh untouched copy (`mock-ctf.md`).
 - P2 — For each checkpoint, give the one-line root cause and fix, and name the CWE — exactly what `mock-ctf.md` asks for and what the midterm paper also rewards.
 - P3 — Produce a one-page cheat sheet that is their own compression of the half-term, not a transcription of the slides.
 - P4 — Identify, honestly, which topics they cannot yet do unaided, and say so in the debrief.
@@ -57,16 +65,9 @@ cheapest place to discover that.
   images, rebuilding is a single `docker compose build` in the real `labs/week04-injection` or
   `labs/week06-authn-authz` folder while online, which `mock-ctf.md` itself says to do if `docker run`
   reports the image missing.
-- **Instructor, before class — the Jeopardy board.** No board file ships in the repo. The presenter
-  note in `slides/week07.md` says to prepare it beforehand — 6 categories × 5 values, questions
-  seeded from the exam item bank (the banks live in the git-ignored `instructor/` directory:
-  `instructor/exams/item-bank.md`, `instructor/quizzes/review-quiz-item-bank.md`).
-- **Instructor, before class — the quiz.** `README.md` and `slides/week07.md` both say the cumulative
-  review quiz runs on `learn.zcr.ai/quiz`, the same portal as the weekly quizzes — **confirm the
-  Week 7 assessment has actually been created there before class** (as of this check it had not yet
-  been; other weeks' assessments are normally created well ahead of their class date). Decide whether
-  the cheat sheet will be admitted to the Week 8 written exam; `slides/week07.md` asks for that
-  decision to be **announced today**, because it changes how students build the sheet.
+- **Instructor, before class — no Jeopardy board, no portal quiz (changed 2026-12-21).** The class is the practice midterm, so the Jeopardy board and the Week 7 portal quiz assessment are not needed. The Week 7 portal assessment never has to be created.
+- **Instructor, before class — paper and answer outline.** Print the 16-page practice paper for every student (plus spares) and prepare the short student answer outline for the self-check (see §5.0).
+- **Decision still open:** whether the cheat sheet may be carried into the Week 8 written exam; decide it and announce it in the debrief, because it changes how students build the sheet.
 - **Prerequisite state:** the Week 3, 4, 5 and 6 labs have been completed and submitted. A student
   who never stood up the Week 4 or Week 6 target will lose checkpoint time to environment setup.
 
@@ -94,13 +95,20 @@ Timings are `AGENDA.md`'s review-week agenda (*Review weeks 7 and 17*). There is
 
 | Time | Block | What happens |
 |---|---|---|
-| 0:00–0:30 | **Cumulative review quiz** | Quiz 1 (`quizzes/quiz1.md`, 25 pts) on `learn.zcr.ai/quiz` |
-| 0:30–0:50 | **Security Jeopardy** | Team quiz-show across the six topics |
-| 0:50–2:00 | **Two practice checkpoints** | `labs/week07-review-midterm-prep/mock-ctf.md` — Checkpoint 1 (Week 4, 35 min) then Checkpoint 2 (Week 6, 35 min), entirely in class |
-| 2:00–2:25 | **Debrief** | Common mistakes (§6) + midterm logistics (§7) |
-| 2:25–2:30 | **Save evidence** | Personal revision list |
+| 0:00–0:10 | **Setup** | Hand out the papers face down, read the exam-day rules (pen only, no notes, phone, computer or AI) |
+| 0:10–1:40 | **Practice midterm** | `mock-midterm-paper.pdf`, 5 items × 20 pts, about 15 min per item, silent, closed book |
+| 1:40–2:05 | **Self-check** | Students compare their own paper with the answer outline and note where points were lost |
+| 2:05–2:25 | **Debrief** | The items most people missed (§6 misconceptions), then midterm logistics (§7.4) |
+| 2:25–2:30 | **Hand in** | Collect papers; each student leaves with a personal revision list |
 
-### 5.1 Cumulative review quiz — 0:00–0:30
+### 5.0 Practice midterm — what the instructor does
+
+- **Before class (tonight):** print one paper per student (16 pages, `mock-midterm-paper.pdf`) plus spares; print or prepare the student answer outline for the self-check. The full instructor key is not handed out.
+- **During:** same rules as exam day; walk the room; no help on content. Note how many students were still writing at 90 minutes — this is the first real timing evidence for the written midterm.
+- **Self-check:** students mark their own paper against the answer outline; do not collect marks for the course. Ask which items cost the most points.
+- **Debrief:** use the most-missed items; this replaces the Jeopardy and checkpoint blocks.
+
+### 5.1 Cumulative review quiz — 0:00–0:30 (superseded 2026-12-21, not run)
 
 | Field | Value |
 |---|---|
@@ -123,7 +131,7 @@ quiz *is* this week's retrieval practice.
 or three MCQs and/or the Part B/C alternates from the review-quiz item bank into a cohort copy,
 keeping the total at 25 pts (10 × 1 + 3 × 3 + 2 × 3).
 
-### 5.2 Security Jeopardy — 0:30–0:50
+### 5.2 Security Jeopardy — 0:30–0:50 (superseded 2026-12-21, not run)
 
 - **Categories** — exactly the six in the lab README, one per week under review:
   *Threat Modeling · Tooling · Crypto · Injection · XSS · Auth & Access*.
@@ -140,7 +148,7 @@ keeping the total at 25 pts (10 × 1 + 3 × 3 + 2 × 3).
   checkpoints do not reach. Weight the board accordingly rather than filling it with injection
   questions.
 
-### 5.3 Two practice checkpoints — 0:50–2:00
+### 5.3 Two practice checkpoints — 0:50–2:00 (superseded: optional self-study, see `mock-ctf.md`)
 
 **What it is.** `labs/week07-review-midterm-prep/mock-ctf.md`: students make a fresh, untouched
 practice copy of the Week 4 and Week 6 lab folders (`git archive origin/main labs/week04-injection |
@@ -167,7 +175,7 @@ the one-line fix: rebuild in the real lab folder while online.
 **If a checkpoint is solved early.** Point the student at writing the same fix again **on paper**,
 without the computer — direct rehearsal for the midterm, which is a closed-book paper exam.
 
-### 5.4 Debrief — 2:00–2:25, Save evidence — 2:25–2:30
+### 5.4 Debrief — 2:05–2:25, Hand in — 2:25–2:30
 
 Run §6's misconception list against the room ("hands up who is shaky on this one") and drill the two
 or three that draw the most hands, then give the midterm logistics from §7. Close by collecting or
@@ -261,9 +269,8 @@ midterm exam is the instructor's decision, announced today so students build the
 
 | Instrument | Evidence | Outcome | Weight |
 |---|---|---|---|
-| Cumulative review quiz — Quiz 1 (25 pts) | Quiz score | K1, K2 | Part of the 10% quizzes / participation component |
-| Two practice checkpoints | Diff + command + result recorded per checkpoint | P1, P2, A1 | **Ungraded** — practice only |
-| Security Jeopardy | Team points | K1 | Non-graded engagement (Houses); CTFd Awards if the scoreboard is running |
+| Practice midterm (5 × 20 pts) | The paper, self-marked against the answer outline | K1, K2, P1 | **Ungraded** — practice only, not marked for the course |
+| Optional lab checkpoints (`mock-ctf.md`) | Diff + command + result, at home | P1, P2 | **Ungraded** — optional self-study |
 | One-page cheat sheet | The sheet | P3 | Not separately marked — a study aid |
 | Debrief self-assessment | Named weak areas | P4, A2 | Formative — feeds the instructor's midterm support list |
 
@@ -274,7 +281,7 @@ Tue 5 Jan 2027, 20% of the course mark, course specification §4).
 ## 9. Materials
 
 - Lab: `labs/week07-review-midterm-prep/` — `README.md`, `mock-ctf.md`
-- Quiz: `quizzes/quiz1.md` (25 pts, 30 min) · quiz mechanics: `quizzes/README.md`
+- Practice paper: `instructor/exams/kosen-02005094/mock/mock-midterm-paper.pdf` (instructor-only; print for the class) · no quiz this week
 - Slides: `slides/week07.md`
 - Checkpoint targets: `labs/week04-injection` and `labs/week06-authn-authz` only (their already-built
   images: `week04-injection-injection-lab:latest`, `kosen-swsec-week06:local`)
@@ -290,12 +297,10 @@ Tue 5 Jan 2027, 20% of the course mark, course specification §4).
 
 | Risk | Mitigation |
 |---|---|
-| **A student runs the checkpoint checker against their real `wk04`/`wk06` lab folder instead of a practice copy.** Their already-finished work would pass instantly, teaching nothing | Walk the room confirming students ran the `git archive ... ~/practice` step first; `mock-ctf.md` itself flags this ("if a check below passes before you have changed anything, ask your instructor") |
-| **The Week 7 portal quiz assessment does not exist yet.** `README.md` and the slides both point students to `learn.zcr.ai/quiz` | Confirm it is created well before 22 December, the same lead time other weeks' assessments get |
-| **The Jeopardy board does not exist until someone makes it.** Nothing ships in the repo; if it is not prepared, the 20-min Jeopardy block has no content | Build the 6 × 5 board plus the Final Jeopardy wager beforehand from the item banks in `instructor/`. Fallback if unprepared: run a cold-call recap of the revision map from `slides/week07.md` and extend the checkpoint block |
-| **The CTFd scoreboard may not be up.** Jeopardy points have nowhere to land without it | Tally on the whiteboard and enter CTFd Awards afterwards (`instructor/CTFd-SETUP.md` §6). Nothing today is graded on those points, so a missing scoreboard costs energy, not marks |
-| **A student's Week 4 or Week 6 image is missing or was pruned.** `docker run` then reports the image missing | `mock-ctf.md`'s own fallback: rebuild it in the real lab folder while online (`docker compose build` in `labs/week04-injection` or `labs/week06-authn-authz`) |
-| **Quiz-item leakage between cohorts.** `quiz1.md` is a static file reused each term | Swap two or three MCQs and/or the Part B/C alternates from the review-quiz item bank into a cohort copy, holding the total at 10 × 1 + 3 × 3 + 2 × 3 = 25 |
+| **The practice paper is not printed in time or in enough copies** | Print tonight, with spares; the PDF is 16 pages. Without printing the block cannot run on paper |
+| **Students ask for the key.** The full instructor key contains the marking rules for the real style of paper | Hand out only the short student answer outline for the self-check; never the full key |
+| **90 minutes may be too short or too long.** The paper has never been timed with students | Record how many were still writing at 90 minutes; this is useful evidence for the real exam, not a failure of today |
+| **Students copy or keep the paper and share it.** It is practice material with different items from the real exam | Collect all papers at the end; the real exam uses different items |
 
 ## 11. Post-teaching reflection
 
@@ -303,8 +308,8 @@ Tue 5 Jan 2027, 20% of the course mark, course specification §4).
 
 - Attendance / completion: ⬚
 - Time actually taken per block (vs. plan): ⬚
-- Did Quiz 1 fit its 30 min? Did Jeopardy fit 20 min? ⬚
+- Did the practice midterm fit 90 minutes? How many students were still writing at the end? Which items cost the most time? ⬚
 - Where the class got stuck, and what unblocked them: ⬚
-- How many students needed a rebuild of the Week 4 or Week 6 image: ⬚
+- Did the self-check and debrief fit their 45 minutes? ⬚
 - Misconceptions from §6 that actually surfaced in the debrief (and any new ones): ⬚
 - Anything to change before this week runs again: ⬚
