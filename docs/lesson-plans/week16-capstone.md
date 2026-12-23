@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |
-| **Week / date** | 16 · Tuesday 16 February 2027, 09:05–11:50 |
+| **Week / date** | 16 · Tuesday 23 February 2027, 09:05–11:50 |
 | **Contact time** | 150 min (`AGENDA.md`, *Week 16: formative project studio*): brief 10 + build/test/peer-review 100 + instructor clarification 30 + record next actions 10 |
 | **Lab folder** | `labs/week16-capstone` — `README.md`, `worksheet.md`, `scrimmage.md`; it ships no target of its own |
 | **Slides** | `slides/week16.md` — studio deck, not a teaching deck |
