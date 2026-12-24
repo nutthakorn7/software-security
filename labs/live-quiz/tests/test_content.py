@@ -493,7 +493,7 @@ def test_the_week14_sims_carry_the_labs_exact_lists(slug):
     assert "Hello! I'm HelpBot. How can I help you today?" in src
     assert "I can't help with that request." in src
 def test_week15_slides_embed_every_diagram_and_sim():
-    """Week 15's deck carries five diagrams (the story spine first) and three sims. An alt text holding a
+    """Week 15's deck carries eight diagrams (the story spine first) and three sims. An alt text holding a
     ']' (e.g. "USERS[token]") silently stops ![alt](img/x.svg) from being an
     image and leaves raw markdown on the slide. That happened while this deck was
     being built, so pin the whole set through the real /learn render path."""
@@ -502,8 +502,9 @@ def test_week15_slides_embed_every_diagram_and_sim():
     out = doc["html"]
     imgs = re.findall(r'<img\b[^>]*src="([^"]+)"', out)
     assert [os.path.basename(i) for i in imgs] == [
-        "story-spine.svg", "pipeline-at-a-glance.svg", "fail-closed.svg",
-        "break-the-build-board.svg", "lab-at-a-glance-kosen.svg"], imgs
+        "story-spine.svg", "ci-one-push.svg", "pipeline-at-a-glance.svg", "log-line.svg",
+        "check-breaks-door.svg", "fail-closed-slide.svg", "lab-at-a-glance-kosen.svg",
+        "break-the-build-board.svg"], imgs
     assert re.findall(r'<iframe src="/sim/([^"]+)"', out) == [
         "gate-check", "fail-open", "red-team-pr"]
     assert "](img/" not in out, "an image line fell through as raw markdown"
