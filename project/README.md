@@ -45,10 +45,14 @@ There are two graded team assessments: this project (15%) and the
 [Week 19 final team practical](../labs/week19-final-ctf-capstone/README.md) (15%), which you
 sit in the same team. In the Week 19 exam, every member must be able to explain any station if
 the instructor asks. For the project, each member's mark is adjusted for actual contribution:
-- At submission, **each member privately rates every teammate** (including themselves) on a
-  simple scale — e.g. *Full / Most / Some / Little* — with a one-line justification.
-- The team mark is **scaled per member** by the averaged rating (typically ×0.8–1.1; an
-  unjustified low score is discussed before it's applied).
+- By **Sunday 28 February 2027, 23:59**, **each member privately rates every teammate** (including
+  themselves) in the teammate form: *Full / Most / Some / Little*, with a short reason. The form
+  link is in the Classroom Project post.
+- The team mark is **scaled per member** by the average of the teammates' ratings: Full 1.0,
+  Most 0.9, Some 0.85, Little 0.8. Your own rating is only a check. A member who clearly did much
+  more than a fair share can get 1.1. If the evidence does not match a rating, the instructor sets
+  the level from the evidence. The instructor talks privately with a member before that member's
+  mark goes down.
 - Per-student lab flags + each member's own commit history (see Academic Integrity) corroborate
   who did what. A "single paste-everything" contribution is a red flag.
 
