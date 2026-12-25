@@ -93,13 +93,13 @@ zero gate. W16 is formative within the project, without a second worksheet grade
 
 ## EXAMS
 
-Each examination session occupies **150 minutes**, including administration. Written papers
-and the midterm practical are individual; W19 is team work (2–3 students).
+The midterm is one written paper: **Tuesday 5 January 2027, 14:00–15:30** (90 minutes). There is no
+separate midterm practical. Each final examination session occupies **150 minutes**, including
+administration. Written papers are individual; W19 is team work (2–3 students).
 
 | Exam | Task time + administration | Course points | Evidence |
 |---|---|---:|---|
-| W8 midterm written | 130 + 20 minutes | 8 | Current written script, with its matching key |
-| W9 midterm practical | 130 + 20 minutes | 12 | Commands/payload, results, mitigation or patch and controls |
+| W8 midterm written | 90 minutes in total | 20 | Current written script, with its matching key |
 | W18 final written | 130 + 20 minutes | 10 | Current written script, with its matching key |
 | W19 final team practical | 130 + 20 minutes | 15 | Four bounded station submissions, including verified corrections |
 
@@ -110,8 +110,9 @@ points and first-blood rewards do not change the fixed examination rubric. The o
 challenge bank remains practice/reference material.
 
 Project videos/reports/code are due **Sunday 28 February 2027, 23:59** (before W19) and graded
-separately under the project 15%. Project clarification uses W16/W20, outside the timed practical. Follow the current KOSEN
-paper issued for the sitting; separate MFU session papers retain their own instructions.
+separately under the project 15%. Project clarification uses W16/W20, outside the timed
+practical. Follow the current KOSEN paper issued for the sitting; separate MFU session papers
+retain their own instructions.
 
 ## TERM PROJECT
 - Report: fill [project/REPORT-TEMPLATE.md](project/REPORT-TEMPLATE.md) → export PDF → **`learn.zcr.ai/submit`**.
@@ -122,7 +123,7 @@ paper issued for the sitting; separate MFU session papers retain their own instr
 ---
 
 ## Rules for every submission
-- **Name + Student ID** on every file; teamwork only where stated (worksheets/quizzes/written exams/midterm practical are individual; W19 practical and project are team work).
+- **Name + Student ID** on every file; teamwork only where stated (worksheets/quizzes/written exams are individual; W19 practical and project are team work).
 - **AI-tool disclosure:** state how you used any AI tool (search, code, translate) — a section is built into the worksheet/report.
 - **Late (KOSEN):** −10% of the item's score per started day late, reaching 0 after 10 days; the portal stops accepting work after day 10 (see the assessment rules in `syllabus.md`). Submit what you have.
   - **Handed in on time = final at the deadline.** After the deadline you can't change, replace or add to it, so one stray re-upload can never turn an on-time hand-in late.
