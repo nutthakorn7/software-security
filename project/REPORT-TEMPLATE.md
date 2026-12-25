@@ -78,7 +78,7 @@ Per finding: the fix, **before/after** code, and the commit that implements it.
 
 ## 6. Supply-Chain Hardening  *(15 pts)*
 - **SBOM** (CycloneDX) generated — attach `sbom.json`, note component count.
-- **Artifact signed & verified** with Cosign — paste the `cosign verify` output.
+- **Artifact signed & verified** with Cosign — paste the exact check command and its output (`cosign verify` for an image, `cosign verify-blob` for a file).
 - One-paragraph **SLSA** self-assessment (which level, why).
 
 ---
@@ -112,6 +112,6 @@ Per finding: the fix, **before/after** code, and the commit that implements it.
 | CI pipeline — works, fails build appropriately (§7) | 10 |
 | Presentation & report clarity (§1, §8) | 5 |
 
-**Due:** before Week 19 (exact time on learn.zcr.ai/submit). **Late:** −10% per started day; 0 after 10 days.
+**Due:** Sunday 28 February 2027, 23:59 (Thai time), on learn.zcr.ai/submit: one report PDF per team, with the code commit link and the video link inside. **Late:** −10% per started day; 0 after 10 days.
 
 *All work stays within the [ethics policy](../ETHICS.md).*

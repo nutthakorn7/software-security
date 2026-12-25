@@ -35,10 +35,11 @@ Local (no Docker): `TEAM_ID=<your-team-name> python app.py` (after `pip install 
    (input handling, access control, sessions, crypto, dependencies, container/config).
    For each: CWE + OWASP mapping, reproduction, impact, evidence. *(Weeks 3–6, 10, 12–13)*
 3. **Remediate** — fix each finding in a branch with clear commits. *(all term)*
-4. **Supply-chain hardening** — SBOM (CycloneDX) + sign the image with Cosign. *(Week 12)*
+4. **Supply-chain hardening** — SBOM (CycloneDX) + sign the release artifact with Cosign: the image, or the file that you release. *(Week 12)*
 5. **Harden the build** — fix the `Dockerfile`; add a **security CI pipeline**
    (SAST + SCA + secret scanning) that fails on HIGH/CRITICAL. *(Weeks 13, 15)*
-6. **Demo** — attack → root cause → fix (Week 19).
+6. **Demo** — attack → root cause → fix, in a recorded video of at most 5 minutes. Put the link in
+   the report. Both are due **Sunday 28 February 2027, 23:59**, on learn.zcr.ai/submit.
 
 ## Suggested attack surface to probe
 The login, register, note, search, admin, and export endpoints; the session
