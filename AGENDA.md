@@ -73,7 +73,7 @@ fixed academic rubric and conversion.
 | 110–140 | Project clarification and contribution/evidence discussion |
 | 140–150 | Record next actions |
 
-Teams remain 2–3. The studio worksheet remains a complete formative guide and supports the existing 15% project; it adds no 2.5-point worksheet. Submit the final video (at most 5 minutes), report and code before Week 19.
+Teams remain 2–3. The studio worksheet remains a complete formative guide and supports the existing 15% project; it adds no 2.5-point worksheet. Submit the final video (at most 5 minutes), report and code by **Sunday 28 February 2027, 23:59**.
 
 ## Week 20: feedback and reflection
 

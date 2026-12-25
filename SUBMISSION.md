@@ -109,14 +109,14 @@ local public practice flags do not substitute for an assigned hosted instance. D
 points and first-blood rewards do not change the fixed examination rubric. The original full
 challenge bank remains practice/reference material.
 
-Project videos/reports/code are submitted **before W19** and graded separately under the project
-15%. Project clarification uses W16/W20, outside the timed practical. Follow the current KOSEN
+Project videos/reports/code are due **Sunday 28 February 2027, 23:59** (before W19) and graded
+separately under the project 15%. Project clarification uses W16/W20, outside the timed practical. Follow the current KOSEN
 paper issued for the sitting; separate MFU session papers retain their own instructions.
 
 ## TERM PROJECT
 - Report: fill [project/REPORT-TEMPLATE.md](project/REPORT-TEMPLATE.md) → export PDF → **`learn.zcr.ai/submit`**.
 - Code + SBOM + signed artifact + CI pipeline: in the team's **GitHub** repo (link in the report).
-- Demo video: at most **5 minutes**, an unlisted YouTube or Google Drive link in the report's cover table; submit it with the final report/code **before W19**. Use W16/W20 for clarification. The team remains 2–3 students; peer-adjusted project raw scores are capped at 100 before scaling to 15%.
+- Demo video: at most **5 minutes**, an unlisted YouTube or Google Drive link in the report's cover table; submit it with the final report/code by **Sunday 28 February 2027, 23:59**. Use W16/W20 for clarification. The team remains 2–3 students; peer-adjusted project raw scores are capped at 100 before scaling to 15%.
 - Milestones per [project/README.md](project/README.md).
 
 ---
