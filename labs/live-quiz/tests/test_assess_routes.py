@@ -473,3 +473,75 @@ def test_a_double_click_does_not_end_a_graded_attempt(client, published):
             data["text"] = "FLAG{mine}"
         client.post("/quiz/take", data=data)
     assert "Thank you" in client.get("/quiz/take").get_data(as_text=True)
+
+
+# --- /assess/<id>/grade: the caller owns the quiz, the form fields must too ---
+
+def _submitted_attempt(appmod, aid, codes):
+    """A finished attempt by 65310001, driven through the domain layer (the HTTP
+    student journey is covered above); returns (attempt_id, short question_id)."""
+    import assessment as A
+    conn = appmod.get_db()
+    t = "2026-08-15T08:05:00"
+    att = A.start(conn, A.redeem(conn, codes["65310001"], t), t)
+    while (q := A.question_for_student(conn, att)) is not None:
+        att = (A.answer(conn, att, q["question_id"], text="FLAG{mine}", now=t)
+               if q["kind"] == A.KIND_SHORT
+               else A.answer(conn, att, q["question_id"], choice=0, now=t))
+    A.submit(conn, att, t)
+    short = conn.execute("SELECT id FROM assessment_questions WHERE assessment_id=?"
+                         " AND kind='short'", (aid,)).fetchone()["id"]
+    return att["id"], short
+
+
+def _grade(client, aid, attempt_id, qid, points):
+    with client.session_transaction() as s:
+        s["csrf"] = "tok"
+    return client.post(f"/assess/{aid}/grade", data={
+        "csrf_token": "tok", "attempt_id": attempt_id, "question_id": qid,
+        "points": points})
+
+
+def _manual(appmod, attempt_id, qid):
+    return appmod.get_db().execute(
+        "SELECT manual_points FROM answers WHERE attempt_id=? AND question_id=?",
+        (attempt_id, qid)).fetchone()["manual_points"]
+
+
+def test_grade_accepts_a_mark_within_the_questions_maximum(teacher, appmod, published):
+    aid, codes = published
+    att, qid = _submitted_attempt(appmod, aid, codes)
+    assert _grade(teacher, aid, att, qid, "2.5").status_code == 302
+    assert _manual(appmod, att, qid) == 2.5
+
+
+@pytest.mark.parametrize("bad", ["300", "3.5", "-1", "nan", "inf"])
+def test_grade_refuses_points_outside_the_questions_maximum(teacher, appmod, published, bad):
+    aid, codes = published
+    att, qid = _submitted_attempt(appmod, aid, codes)
+    assert _grade(teacher, aid, att, qid, bad).status_code == 400
+    assert _manual(appmod, att, qid) is None
+
+
+def test_another_teacher_cannot_grade_through_their_own_quiz_url(teacher, appmod, published):
+    import assessment as A
+    aid, codes = published
+    att, qid = _submitted_attempt(appmod, aid, codes)
+
+    other = appmod.app.test_client()
+    html = other.get("/register").get_data(as_text=True)
+    other.post("/register", data={"csrf_token": _csrf(html), "username": "teach2",
+                                  "password": "correct horse battery", "invite": INVITE})
+    conn = appmod.get_db()
+    tid2 = conn.execute("SELECT id FROM teachers WHERE username='teach2'").fetchone()["id"]
+    aid2 = A.publish(conn, teacher_id=tid2, title="mine", now="2026-08-15T08:00:00",
+                     questions=[{"kind": "short", "stem": "x", "points": 3.0}])
+    own_q = conn.execute("SELECT id FROM assessment_questions WHERE assessment_id=?",
+                         (aid2,)).fetchone()["id"]
+
+    # teacher 2 owns aid2, but names teacher 1's attempt (and question) in the form
+    assert _grade(other, aid2, att, qid, "3").status_code == 404
+    assert _grade(other, aid2, att, own_q, "3").status_code == 404
+    assert _manual(appmod, att, qid) is None
+    # and cannot reach teacher 1's quiz URL at all
+    assert _grade(other, aid, att, qid, "3").status_code == 404
