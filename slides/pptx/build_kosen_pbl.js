@@ -99,8 +99,12 @@ function drawText(pptx, slide, kind, text, y) {
 }
 
 function drawBullets(pptx, slide, bullets, y) {
-  const heights = bullets.map(b => Math.max(0.46, 0.34 * wrap(b.text, b.lvl ? 95 : 104) + 0.12));
-  const h = Math.min(4.72, heights.reduce((a, b) => a + b, 0) + 0.24);
+  const natural = bullets.map(b => Math.max(0.46, 0.34 * wrap(b.text, b.lvl ? 95 : 104) + 0.12));
+  const total = natural.reduce((a, b) => a + b, 0);
+  // A list taller than one card gets smaller rows and text, so it stays inside the card.
+  const scale = Math.min(1, (4.72 - 0.24) / total);
+  const heights = natural.map(n => n * scale);
+  const h = Math.min(4.72, total + 0.24);
   rect(pptx, slide, X, y, CW, h);
   let by = y + 0.17;
   for (let i = 0; i < bullets.length; i++) {
@@ -113,7 +117,7 @@ function drawBullets(pptx, slide, bullets, y) {
     slide.addText(b.text, {
       x: X + (b.lvl ? 0.86 : 0.60), y: by,
       w: CW - (b.lvl ? 1.15 : 0.9), h: bh,
-      margin: 0, fontFace: FONT, fontSize: 17, color: NAVY,
+      margin: 0, fontFace: FONT, fontSize: Math.floor(17 * scale * 2) / 2, color: NAVY,
       valign: 'mid', fit: 'shrink',
     });
     by += bh;
