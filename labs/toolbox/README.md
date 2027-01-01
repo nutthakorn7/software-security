@@ -11,9 +11,17 @@ dev/attacker shell** with tools that don't run cleanly on a Windows/macOS host:
 This replaces the full Kali VM for those weeks. (A VM is still a fine optional fallback if your
 host can't run Docker.)
 
-## Build (once, from the repo root)
+## Build (from the repo root)
+Weeks 1 and 2 used this command:
 ```bash
 docker build -t softsec-toolbox labs/toolbox
+```
+
+**For Week 11, use this command instead.** Week 11 needs the `linux/amd64` image on every computer,
+including Apple Silicon Macs (M1–M4). Run it even if you built the image in Week 1 or 2: it replaces
+the old image. On an Apple Silicon Mac it builds everything again, so it takes several minutes.
+```bash
+docker build --platform linux/amd64 -t softsec-toolbox labs/toolbox
 ```
 
 ## Run (from the week's folder, which is mounted at /work)
@@ -26,10 +34,10 @@ clang -g -fsanitize=address,fuzzer harness.c -o fuzz && mkdir -p corpus && print
 # -> ERROR: AddressSanitizer: heap-buffer-overflow ... harness.c:23:21
 ```
 
-Week 11 adds `--cap-add=SYS_PTRACE` + relaxed seccomp so `gdb` and ASan work:
+Week 11 adds `--platform linux/amd64`, `--cap-add=SYS_PTRACE` and relaxed seccomp so `gdb` and ASan work:
 ```bash
 cd labs/week11-memory-safety-exploitation
-docker run -it --rm --cap-add=SYS_PTRACE --security-opt seccomp=unconfined \
+docker run -it --rm --platform linux/amd64 --cap-add=SYS_PTRACE --security-opt seccomp=unconfined \
     -v "$PWD":/work -w /work softsec-toolbox
 # inside: clang -g -fsanitize=address,fuzzer fuzz_harness.c -o fuzz && ./fuzz
 ```

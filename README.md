@@ -25,7 +25,7 @@ To reach the CTF arena's private-network challenges you'll also need WireGuard �
 
 ---
 
-## Course at a glance
+## Course at a glance (KOSEN 02005094 week plan)
 
 | Wk | Topic | OWASP 2025 | 🎮 Signature game / activity |
 |----|-------|-----------|------------|
@@ -35,17 +35,17 @@ To reach the CTF arena's private-network challenges you'll also need WireGuard �
 | 4  | Injection & input handling | A05 | Provided injection app + bounded student correction |
 | 5  | XSS & client-side risks | A05 | "XSS Golf" (shortest payload wins) |
 | 6  | Authn, sessions & access control | A01, A07 | "IDOR Treasure Hunt + JWT Forgery" |
-| **7**  | **🔁 Reflection & Review (pre-midterm)** | — | "Security Jeopardy" + mock CTF |
-| **8–9** | **📝 Midterm** (Wk8 written · Wk9 paper practical) | — | covers Weeks 1–6 |
+| **7**  | **🔁 Reflection & Review (pre-midterm)** | — | 90-minute practice midterm on paper |
+| **8–9** | **📝 Midterm**: one written exam, Tue 5 Jan 2027, 14:00–15:30 (the Week 9 practical is cancelled) | — | covers Weeks 1–6 |
 | 10 | API security | API Top 10 | Provided API: ownership + field allowlist controls |
 | 11 | Memory-safety & exploitation | — | "Fuzzing Race → Pwn the Binary" + Rust rewrite |
 | 12 | Software supply chain (deps + integrity) | A03, A08 | Offline resolver + SBOM + trusted-key signature checks |
 | 13 | Cloud & container security | A02 | "Misconfig Hunt" (CloudGoat-style) |
 | 14 | AI / LLM + agentic security | LLM Top 10 | Local boundary tests + output controls; external games optional |
 | 15 | DevSecOps: putting it together | A09, A10 | "Break the Build" (Red vs Blue) |
-| 16 | Capstone studio & CTF warm-up | — | Practice CTF + peer review |
-| **17** | **🔁 Reflection & Review (pre-final)** | — | "Jeopardy: Champions Edition" + mock final |
-| **18–19** | **📝 Final** (Wk18 written · Wk19 capstone CTF) | — | cumulative, emphasis Wk 10–15 |
+| 16 | Project studio (formative checkpoint) | — | Team build + peer review; optional scrimmage, no marks |
+| **17** | **🔁 Practice final & review (pre-final)** | — | review quiz + 90-minute practice paper |
+| **18–19** | **📝 Final** (Wk18 written · Wk19 team practical on paper) | — | cumulative, emphasis Wk 10–15 |
 | **20** | **🗒️ Examination feedback & course reflection** | — | corrections + reflection |
 
 **KOSEN-KMITL** runs this as **02005094 Software Security 2** (1.5 credits): one 150-minute class a
@@ -81,7 +81,7 @@ software-security/
 | Component | Weight |
 |---|---|
 | 12 individual worksheets (2.5 course points each) | 30% |
-| Midterm (W8 written 8 + W9 practical 12) | 20% |
+| Midterm (one written exam, Tue 5 Jan 2027) | 20% |
 | Final (W18 written 10 + W19 team practical 15) | 25% |
 | Term project | 15% |
 | Quiz / participation (drop one lowest weekly quiz) | 10% |

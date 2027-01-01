@@ -24,7 +24,7 @@ Section, room and calendar dates follow the official timetable; no unconfirmed v
 | Assessment | Course points | Mode / outcomes |
 |---|---:|---|
 | Twelve worksheets, W1–6 and W10–15 | 30 | Individual; CLO1–6; 2.5 points each |
-| Midterm written / practical | 8 / 12 | Individual; CLO1–4,6 |
+| Midterm written (one exam; the Week 9 practical was cancelled on 13 Dec 2026) | 20 | Individual; CLO1–4,6 |
 | Final written / practical | 10 / 15 | Individual / teams 2–3; CLO1–6 |
 | Secure Build project | 15 | Teams 2–3; CLO1,3–6 |
 | Quiz / participation | 10 | Individual; lowest one weekly quiz dropped |
@@ -36,9 +36,9 @@ Viva/reproduction checks verify submitted work within existing criteria, without
 
 ## Timetable and workload
 
-Ordinary slots: quiz/review10 + brief15 + practical100 + debrief20 + capture5 =150. Review slots: cumulativequiz30 + selectedclues20 + boundedmock70 + correction25 + save5. Week 16: brief10 + build/peer100 + clarification30 + notes10. Week 20: returnedwork20 + corrections40 + projectclarification45 + reflection35 + close10.
+Ordinary slots: quiz/review10 + brief15 + practical100 + debrief20 + capture5 =150. Review slots: Week 7 handout 10 + practice midterm 90 + self-check 25 + common errors 20 + close 5; Week 17 review quiz 30 + handout 5 + practice final paper 90 + self-marking 23 + close 2. Week 16: brief10 + build/peer100 + clarification30 + notes10. Week 20: returnedwork20 + corrections40 + projectclarification45 + reflection35 + close10.
 
-Written sittings reserve130task +20administration; practicals130task +20brief/submission. Week 19 has four bounded stations, raw 100, and no project Q&A. Videos≤5 minutes, report and code are due before W19; clarification usesW16/W20. See [AGENDA](../AGENDA.md) and [lesson plans](lesson-plans/).
+The final written sitting reserves 130 task + 20 administration; the final practical 130 task + 20 brief/submission. The midterm is one 90-minute written sitting (Tuesday 5 January 2027, 14:00–15:30). Week 19 has four bounded stations, raw 100, and no project Q&A. Videos≤5 minutes, report and code are due on Sunday 28 February 2027, 23:59; clarification usesW16/W20. See [AGENDA](../AGENDA.md) and [lesson plans](lesson-plans/).
 
 | Ability | Midterm | Final | Quiz/participation | Worksheets | Project | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ Written sittings reserve130task +20administration; practicals130task +20brief/su
 | Interdisciplinary |0|0|0|5|5|10|
 | **Total** |20|25|10|30|15|100|
 
-Midterm written and practical each use rawBasic50/Technical 50 (course 4/4 and6/6). Final written uses50/50 (course 5/5), final practical isTechnical15. These refer to the same marks, not extra scores. Project-adjusted raw marks are capped100 before the15%conversion.
+The midterm written exam uses raw Basic 50/Technical 50 (course 10/10). Final written uses50/50 (course 5/5), final practical isTechnical15. These refer to the same marks, not extra scores. Project-adjusted raw marks are capped100 before the15%conversion.
 
 ## Criteria, preparation and review
 

@@ -39,8 +39,8 @@ Use only the supplied sandbox. Preflight the Week 11 architecture/toolchain; a m
 | 5 | XSS, cookie/CSP and CSRF boundaries; student output-encoding correction and controls |
 | 6 | Authentication and access control; ownership/token-verification correction and tests |
 | 7 | Cumulative review and selected bounded mock checkpoints |
-| 8 | Individual midterm written examination (cancelled 2026-12-13: now a single sitting, Tue 5 Jan 2027 — see note below) |
-| 9 | *Cancelled 2026-12-13 — practical merged into Week 8's single written exam; this slot's content/scheduling is not yet decided* |
+| 8 | Individual midterm written examination: one sitting on Tuesday 5 January 2027, 14:00–15:30 (not in the normal class time; see note below) |
+| 9 | *Cancelled on 13 December 2026: the practical was merged into the single written midterm. No class and no exam in this slot* |
 | 10 | API BOLA/mass assignment; bounded authorization/schema patch and regression tests |
 | 11 | Memory safety; fuzz/crash analysis, build-specific exploit/control and safe routine change |
 | 12 | Supply chain; SCA, resolver/SBOM and expected-signer/integrity verification |
@@ -48,7 +48,7 @@ Use only the supplied sandbox. Preflight the Week 11 architecture/toolchain; a m
 | 14 | AI application mock; disclosure/output-XSS analysis, validation and controls |
 | 15 | DevSecOps; fail-open/logging correction and prepared CI red/green verification |
 | 16 | Project studio and formative checkpoint, peer review and project clarification |
-| 17 | Cumulative review and selected final-format practice |
+| 17 | Cumulative review quiz and a 90-minute practice final paper |
 | 18 | Individual final written examination |
 | 19 | Team final practical; project video/report/code submitted beforehand |
 | 20 | Returned-work feedback, corrections, project clarification and reflection |
@@ -57,8 +57,7 @@ See [AGENDA.md](AGENDA.md) and the [lesson plans](docs/lesson-plans/) for topic-
 
 > **Midterm change, 2026-12-13:** the midterm is now one written exam, Tuesday 5 January 2027,
 > 14:00–15:30 (the official academic-calendar slot), not the Week 8/Week 9 class sessions above.
-> Whether Week 9's regular class slot still runs (and as what) has not been decided — flag to the
-> owner before publishing a revised week-by-week calendar.
+> There is no Week 9 practical. Classes start again with Week 10 on Tuesday 12 January 2027.
 
 ## Assessment
 
