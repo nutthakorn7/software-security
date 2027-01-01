@@ -16,6 +16,12 @@ host can't run Docker.)
 docker build -t softsec-toolbox labs/toolbox
 ```
 
+**Week 11 needs the `linux/amd64` build**, also on an Apple Silicon Mac. Build the image again for
+Week 11, even if you built it in Week 1 or 2:
+```bash
+docker build --platform linux/amd64 -t softsec-toolbox labs/toolbox
+```
+
 ## Run (from the week's folder, which is mounted at /work)
 Week 2 needs no extra flags:
 ```bash
@@ -29,7 +35,7 @@ clang -g -fsanitize=address,fuzzer harness.c -o fuzz && mkdir -p corpus && print
 Week 11 adds `--cap-add=SYS_PTRACE` + relaxed seccomp so `gdb` and ASan work:
 ```bash
 cd labs/week11-memory-safety-exploitation
-docker run -it --rm --cap-add=SYS_PTRACE --security-opt seccomp=unconfined \
+docker run -it --rm --platform linux/amd64 --cap-add=SYS_PTRACE --security-opt seccomp=unconfined \
     -v "$PWD":/work -w /work softsec-toolbox
 # inside: clang -g -fsanitize=address,fuzzer fuzz_harness.c -o fuzz && ./fuzz
 ```

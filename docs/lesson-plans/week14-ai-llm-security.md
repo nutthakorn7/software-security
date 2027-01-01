@@ -1,5 +1,7 @@
 # Lesson Plan — Week 14: Security of AI / LLM-Powered Applications
 
+> **Not current for AY2026 S2.** Teach from the instructor run sheet. The graded core work is `student_task` with `check_student.py`; the weekly quiz is on `learn.zcr.ai/quiz`; the lowest one weekly quiz is dropped.
+
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |
