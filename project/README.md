@@ -41,27 +41,37 @@ Take a small web/API application (provided starter, or your own with instructor 
 
 ## Sign your release
 
-Sign one thing: the image, or the file that you release. Both use Cosign.
+Sign one thing: the image, or the file that you release. Both use Cosign
+([how to install it](https://docs.sigstore.dev/cosign/system_config/installation/)).
 
-- **An image in a registry:** [`sign.sh`](../labs/week12-supply-chain/sign.sh) from Week 12 shows the steps. It signs with
-  a browser login, and your email address is then visible in a public log. In your own check, replace
-  the `.*` values with your own identity and issuer: `.*` accepts a signature from anybody.
-- **A file:** make a key pair with `cosign generate-key-pair`, sign with `cosign sign-blob`, and check
-  with `cosign verify-blob`. The exact options are in the official guide:
-  [Signing blobs](https://docs.sigstore.dev/cosign/signing/signing_with_blobs/).
+- **A file:** make a key pair with `cosign generate-key-pair`
+  ([guide](https://docs.sigstore.dev/cosign/key_management/signing_with_self-managed_keys/)), sign with `cosign sign-blob`
+  ([guide](https://docs.sigstore.dev/cosign/signing/signing_with_blobs/)), and check with `cosign verify-blob`
+  ([guide](https://docs.sigstore.dev/cosign/verifying/verify/)). Keep the signature bundle file together with your release.
+- **An image in a registry:** [`sign.sh`](https://github.com/nutthakorn7/software-security/blob/main/labs/week12-supply-chain/sign.sh) from Week 12 shows the steps. It uses a
+  temporary registry on your machine and deletes it at the end, so push your own image to a real registry first.
+  It signs with a browser login, and your email address is then visible in a public log. In your own check, use
+  `--certificate-identity` and `--certificate-oidc-issuer` with your own values, not the `.*` versions: `.*`
+  accepts a signature from anybody.
 - Never commit `cosign.key`. Commit `cosign.pub`, so that others can check your signature.
-- In the report, show the check that says yes, and the same check saying no for a changed file.
+- In the report, show the check that says yes, and the same check saying no for a changed file or an unsigned image.
 
 ## CI in your repository
 
-The Week 15 template [`security-ci.yml`](../labs/week15-devsecops-pipeline/security-ci.yml) scans the **whole** repository. Before you use it:
+Copy the Week 15 template [`security-ci.yml`](https://github.com/nutthakorn7/software-security/blob/main/labs/week15-devsecops-pipeline/security-ci.yml) to
+`.github/workflows/security-ci.yml` at the top of your repository. It runs on a push or a pull request to
+`main`, and it scans the **whole** repository. Before you use it:
 
 - **Your project is inside a fork of the course repository?** The scan then also reads every weekly lab,
   and those are vulnerable on purpose, so the run stays red. Keep the project in a repository of its own.
 - **Your repository is private?** The four "Upload ... SARIF" steps fail without a paid GitHub
   feature. Delete those four steps and keep the "Gate" steps. Give the instructor access to the repository.
-- **Red because of a secret?** Gitleaks reads the full history. A secret that you committed once is
-  found even after you delete it from the file. Explain it in the report and change the secret.
+- **Semgrep is red because of the workflow file or `host="0.0.0.0"`?** It flags `uses: ...@v4` and `@v3`.
+  Replace each tag with its commit SHA. Task 3 in the [Week 15 worksheet](https://learn.zcr.ai/learn/software-security-kosen/week15-devsecops-pipeline/worksheet)
+  shows what to do for both problems.
+- **Red because of a secret?** Gitleaks reads the full history, so a secret that you committed once is
+  found even after you delete it from the file. Change the secret first, so that the old value no longer
+  works. Then ask the instructor before you add the finding to `.gitleaksignore`, and explain it in the report.
 
 ## Peer-contribution evaluation (individual fairness)
 

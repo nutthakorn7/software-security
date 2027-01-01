@@ -21,7 +21,7 @@ By the end of this week a student can:
 **Knowledge (K)**
 - K1 — State the shared-responsibility model in the form `harden.md` uses — "the cloud provider secures *of* the cloud; you secure what you put *in* it" — and give one concrete example of each side for an S3-backed app.
 - K2 — Explain why `"Action": "*"` / `"Resource": "*"` violates least privilege, and distinguish CWE-269 (improper privilege management) from CWE-732 (incorrect permission assignment) on that policy.
-- K3 — Explain why `FROM python:latest` is both a security and a reproducibility problem (CWE-1104 / CWE-16), how an `@sha256:` digest pin fixes it, and what a distroless base removes relative to `python:3.11-slim`.
+- K3 — Explain why `FROM python:latest` is both a security and a reproducibility problem (CWE-16), how an `@sha256:` digest pin fixes it, and what a distroless base removes relative to `python:3.11-slim`.
 
 **Skills (P)**
 - P1 — Run the lab's scanner (`bash scan.sh`, or `trivy config` directly) and record a baseline finding count against `Dockerfile.insecure`.

@@ -23,7 +23,7 @@ Prepare images, installations, accounts and long reading before class. Complete 
 | 4 | Bounded injection cases, student parameterization/validation and legitimate/attack tests |
 | 5 | XSS cases, student encoding correction, cookie/CSP observations and the remaining CSRF boundary |
 | 6 | IDOR and authentication cases, correct ownership and token validation, then run positive/negative controls |
-| 10 | API observations 45 + bounded authorization/schema patch 35 + positive/negative tests 20 |
+| 10 | API observations 35 + bounded authorization/schema patch 35 + positive/negative tests 20 + limits 10 |
 | 11 | Fuzz/crash 20 + build-specific offset/ret2win 25 + hardened control 20 + safe routine change 25 + evidence 10 |
 | 12 | SCA 20 + resolver 15 + SBOM 20 + expected-signer/integrity verification 30 + hash/index control 15 |
 | 13 | Scan 20 + manual container and IAM review 20 + least-privilege policy 35 + allow/deny results and explanation 25 |

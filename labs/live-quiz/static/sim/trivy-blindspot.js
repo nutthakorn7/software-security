@@ -44,11 +44,11 @@
   // The three defects no Trivy Dockerfile rule checks, plus the tag-without-digest case.
   var MANUAL = {
     tag: { row: 1, text: "FROM python:3.11-slim — DS-0001 only rejects :latest, so a bare tag passes. "
-      + "A tag can be repointed tomorrow; harden.md row 1 asks for an @sha256 digest.", cwe: "CWE-1104" },
+      + "A tag can be repointed tomorrow; harden.md row 1 asks for an @sha256 digest.", cwe: "CWE-16" },
     copy: { row: 3, text: "COPY . . — drags the whole build context in (in this lab that includes "
       + "Dockerfile.insecure itself, secrets and all).", cwe: "CWE-538" },
     chmod: { row: 4, text: "RUN chmod -R 777 /app — any process in the container can rewrite the code.", cwe: "CWE-732" },
-    pip: { row: 6, text: "RUN pip install -r requirements.txt — unpinned, as root, no --no-cache-dir.", cwe: "CWE-1104" }
+    pip: { row: 6, text: "RUN pip install -r requirements.txt — unpinned, as root, no --no-cache-dir.", cwe: "CWE-16" }
   };
 
   var PRESETS = [
