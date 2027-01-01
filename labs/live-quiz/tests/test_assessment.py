@@ -315,7 +315,7 @@ def test_short_answer_stays_ungraded_until_the_teacher_marks_it(conn):
 
     short = A.short_answers(conn, aid)[0]
     assert short["text"] == "FLAG{x}" and short["manual_points"] is None
-    A.grade_short(conn, att["id"], short["question_id"], 3.0, T2)
+    A.grade_short(conn, aid, att["id"], short["question_id"], 3.0, T2)
 
     earned, possible, complete = A.score(conn, att["id"])
     assert (earned, possible, complete) == (pytest.approx(8.0), pytest.approx(8.0), True)
@@ -326,7 +326,7 @@ def test_a_zero_marked_short_answer_is_graded_not_missing(conn):
     att, _ = start(conn, aid)
     A.submit(conn, answer_all(conn, att), T2)
     short = A.short_answers(conn, aid)[0]
-    A.grade_short(conn, att["id"], short["question_id"], 0.0, T2)
+    A.grade_short(conn, aid, att["id"], short["question_id"], 0.0, T2)
     assert A.score(conn, att["id"])[2] is True
 
 
@@ -364,7 +364,7 @@ def test_gradebook_rows_percent_is_0_100(conn):
     att, _ = start(conn, aid, "65310001")
     A.submit(conn, answer_all(conn, att), T2)
     short = A.short_answers(conn, aid)[0]
-    A.grade_short(conn, att["id"], short["question_id"], 3.0, T2)
+    A.grade_short(conn, aid, att["id"], short["question_id"], 3.0, T2)
 
     (row,) = A.gradebook_rows(conn, aid)
     assert row["student_id"] == "65310001"
@@ -438,3 +438,55 @@ def test_terminal_refusals_stay_terminal(conn):
     with pytest.raises(A.AttemptError) as ei:
         A.answer(conn, att, q1["question_id"], choice=0, now=T2)
     assert not isinstance(ei.value, A.StaleAnswer)
+
+
+# --- grade_short: scoped to its own quiz, bounded by the question's points ---
+
+def _submitted_short(conn, sid="65310001"):
+    aid = publish(conn)
+    att, _ = start(conn, aid, sid)
+    A.submit(conn, answer_all(conn, att), T2)
+    return aid, att, A.short_answers(conn, aid)[0]
+
+
+def test_grade_short_refuses_an_attempt_from_a_different_quiz(conn):
+    # The route only proves the caller owns the quiz in the URL; the attempt id
+    # arrives in the form. Without this check teacher B could mark teacher A's quiz.
+    aid, att, short = _submitted_short(conn)
+    other = publish(conn)
+    with pytest.raises(LookupError):
+        A.grade_short(conn, other, att["id"], short["question_id"], 3.0, T2)
+    assert A.short_answers(conn, aid)[0]["manual_points"] is None
+
+
+def test_grade_short_refuses_a_question_from_a_different_quiz(conn):
+    aid, att, short = _submitted_short(conn)
+    other = publish(conn)
+    other_q = A.short_answers(conn, other)
+    qid = conn.execute("SELECT id FROM assessment_questions WHERE assessment_id=? AND kind='short'",
+                       (other,)).fetchone()["id"]
+    with pytest.raises(LookupError):
+        A.grade_short(conn, aid, att["id"], qid, 3.0, T2)
+
+
+def test_grade_short_refuses_an_mcq_question(conn):
+    aid, att, short = _submitted_short(conn)
+    mcq = conn.execute("SELECT id FROM assessment_questions WHERE assessment_id=? AND kind='mcq'",
+                       (aid,)).fetchone()["id"]
+    with pytest.raises(LookupError):
+        A.grade_short(conn, aid, att["id"], mcq, 1.0, T2)
+
+
+@pytest.mark.parametrize("bad", [300.0, 3.01, -0.5, float("nan"), float("inf")])
+def test_grade_short_rejects_points_outside_zero_to_the_questions_maximum(conn, bad):
+    aid, att, short = _submitted_short(conn)
+    with pytest.raises(ValueError):
+        A.grade_short(conn, aid, att["id"], short["question_id"], bad, T2)
+    assert A.short_answers(conn, aid)[0]["manual_points"] is None
+
+
+def test_grade_short_accepts_the_boundaries(conn):
+    aid, att, short = _submitted_short(conn)
+    A.grade_short(conn, aid, att["id"], short["question_id"], 0.0, T2)
+    A.grade_short(conn, aid, att["id"], short["question_id"], 3.0, T2)
+    assert A.score(conn, att["id"])[0] == pytest.approx(8.0)

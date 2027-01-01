@@ -186,9 +186,15 @@ def codes_csv(assessment_id):
 def grade(assessment_id):
     _owned(assessment_id)
     _check_csrf()
-    A.grade_short(_db(), request.form.get("attempt_id", type=int),
-                  request.form.get("question_id", type=int),
-                  request.form.get("points", type=float) or 0.0, _now())
+    try:
+        A.grade_short(_db(), assessment_id,
+                      request.form.get("attempt_id", type=int),
+                      request.form.get("question_id", type=int),
+                      request.form.get("points", type=float) or 0.0, _now())
+    except LookupError:
+        abort(404)      # not this quiz's attempt/question: say nothing about whose it is
+    except ValueError:
+        abort(400)      # points outside 0..the question's maximum
     return redirect(url_for("assess.detail", assessment_id=assessment_id) + "#grading")
 
 

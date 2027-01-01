@@ -44,6 +44,7 @@ TIME
 from __future__ import annotations
 
 import json
+import math
 import random
 import secrets
 import string
@@ -421,12 +422,35 @@ def submit(conn, attempt, now):
 
 # --- grading + export ------------------------------------------------------
 
-def grade_short(conn, attempt_id, question_id, points, now):
-    """Teacher-side grading of a short answer (the course's Q6)."""
-    conn.execute(
+def grade_short(conn, assessment_id, attempt_id, question_id, points, now):
+    """Teacher-side grading of a short answer (the course's Q6).
+
+    The route proves the caller owns `assessment_id`; the attempt and question ids
+    arrive in the form, so they are proved here to belong to that same assessment
+    and the question to be a short one. Anything else is LookupError (the route
+    answers 404, like _owned, so ids can't be probed). `points` must be a finite
+    number from 0 to the question's own maximum, else ValueError — a typo of 30
+    for 3 would otherwise inflate the earned total past `possible`.
+    """
+    q = conn.execute(
+        "SELECT q.points FROM assessment_questions q"
+        " JOIN attempts a ON a.assessment_id = q.assessment_id"
+        " WHERE q.id = ? AND q.kind = ? AND q.assessment_id = ? AND a.id = ?",
+        (question_id, KIND_SHORT, assessment_id, attempt_id)).fetchone()
+    if q is None:
+        raise LookupError("no such short answer in this quiz")
+    try:
+        pts = float(points)
+    except (TypeError, ValueError):
+        raise ValueError("points must be a number")
+    if not math.isfinite(pts) or pts < 0 or pts > q["points"]:
+        raise ValueError("points must be between 0 and %g" % q["points"])
+    cur = conn.execute(
         "UPDATE answers SET manual_points = ?, graded_at = ?"
         " WHERE attempt_id = ? AND question_id = ?",
-        (float(points), now, attempt_id, question_id))
+        (pts, now, attempt_id, question_id))
+    if cur.rowcount == 0:
+        raise LookupError("that student has no answer to this question")
     conn.commit()
 
 
