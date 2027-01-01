@@ -6,10 +6,10 @@ All offensive work is on the provided sandbox targets only — see [ETHICS.md](E
 | What | Where |
 |---|---|
 | Course material — worksheets, lab guides | **`learn.zcr.ai/learn`** — no sign-in needed |
-| Weekly quiz | **`learn.zcr.ai/quiz`** — the one-time code on your slip or in your email |
+| Weekly quiz | **`learn.zcr.ai/quiz`** — your one-time code arrives as a private Google Classroom post at the start of class |
 | Labs / CTF / scoreboard | **`ctf.zcr.ai`** — your account is issued to you, username = your student ID. Private-network challenges need WireGuard: see [docs/arena-vpn-guide.md](docs/arena-vpn-guide.md). |
 | Code fixes | **GitHub** — your own fork |
-| Worksheet PDFs, project report | **`learn.zcr.ai/submit`** — the submission code on your slip or in your email |
+| Worksheet PDFs, project report | **`learn.zcr.ai/submit`** — worksheets: the submission code on your slip or in your email; project: a private Google Classroom post on Tuesday 23 February 2027, 09:05 |
 
 ---
 
@@ -82,11 +82,11 @@ zero gate. W16 is formative within the project, without a second worksheet grade
 ---
 
 ## QUIZ — how it works
-- **On the course platform**: go to **`learn.zcr.ai/quiz`** and enter the **one-time
-  code on your slip or in your email**. It works once, for you only, and you cannot go back to a
+- **On the course platform**: go to **`learn.zcr.ai/quiz`** and enter your **one-time
+  code**: a private Google Classroom post at the start of class. It works once, for you only, and you cannot go back to a
   previous question once you continue.
-- **Weekly quiz:** use the current week's published question set; allow up to 10 minutes including review. Quizzes are individual and **exactly one lowest eligible weekly quiz is dropped**. Do not assume every bank still has six questions.
-- **Cumulative review quizzes:** two bigger 25-pt quizzes in the **review weeks** (W7 pre-midterm, W17 pre-final).
+- **Weekly quiz:** use the current week's published question set; allow up to 10 minutes including review. Quizzes are individual and **exactly one lowest eligible weekly quiz is dropped**.
+- **Cumulative review quiz:** one bigger 25-point quiz in **Week 17**. Week 7 was a practice midterm, without a quiz.
 - No separate file to submit — finishing the quiz **is** the submission.
 
 ---
@@ -101,13 +101,11 @@ administration. Written papers are individual; W19 is team work (2–3 students)
 |---|---|---:|---|
 | W8 midterm written | 90 minutes in total | 20 | Current written script, with its matching key |
 | W18 final written | 130 + 20 minutes | 10 | Current written script, with its matching key |
-| W19 final team practical | 130 + 20 minutes | 15 | Four bounded station submissions, including verified corrections |
+| W19 final team practical | 130 + 20 minutes | 15 | On paper, closed book: one answer booklet per team, four stations |
 
 Midterm totals 20 and final totals 25 course points. A flag alone does not replace required
-method, reasoning or verification. Hosted credentials/instances are issued by the instructor;
-local public practice flags do not substitute for an assigned hosted instance. Dynamic arena
-points and first-blood rewards do not change the fixed examination rubric. The original full
-challenge bank remains practice/reference material.
+method, reasoning or verification. All exams are on paper: no hosted instance and no upload.
+Arena points and first-blood rewards do not change the fixed examination rubric.
 
 Project videos/reports/code are due **Sunday 28 February 2027, 23:59** (before W19) and graded
 separately under the project 15%. Project clarification uses W16/W20, outside the timed

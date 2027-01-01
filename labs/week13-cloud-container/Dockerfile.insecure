@@ -7,7 +7,7 @@
 # OWASP 2025 A02 Security Misconfiguration.
 
 # DEFECT: ':latest' is unpinned and non-reproducible — today's build != next
-# week's. CWE-1104 (unmaintained/uncontrolled component version), CWE-16.
+# week's. CWE-16 (configuration).
 FROM python:latest
 
 # DEFECT: hard-coded secret baked into an ENV layer. Anyone with the image
@@ -23,7 +23,7 @@ WORKDIR /app
 # CWE-538 (insertion of sensitive info into externally accessible file).
 COPY . .
 
-# DEFECT: unpinned install; also runs as root (default). No --no-cache-dir.
+# DEFECT: unpinned install; also runs as root. No --no-cache-dir. CWE-16.
 RUN pip install -r requirements.txt
 
 # DEFECT: world-writable app dir. CWE-732 (incorrect permission assignment

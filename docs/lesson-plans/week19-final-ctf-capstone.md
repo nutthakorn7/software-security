@@ -1,5 +1,7 @@
 # Lesson Plan — Week 19: Final — Capstone CTF Tournament + Project Demos
 
+> **Not current for AY2026 S2.** Teach from the instructor run sheet: Week 19 is a team practical on paper, closed book, with four stations; see the Week 19 page.
+
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |

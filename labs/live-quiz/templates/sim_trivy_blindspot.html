@@ -11,7 +11,7 @@ sent anywhere.</p>
   <div class="card">
     <h3>harden.md rows — fix each one</h3>
     <div class="trivyb-row">
-      <label for="d-from"><b>1</b> Base image <span class="trivyb-cwe">CWE-1104 · CWE-16</span></label>
+      <label for="d-from"><b>1</b> Base image <span class="trivyb-cwe">CWE-16</span></label>
       <select id="d-from" class="trivyb-sel">
         <option value="latest" selected>python:latest (as shipped)</option>
         <option value="tag">python:3.11-slim (a tag, no digest)</option>
@@ -27,7 +27,7 @@ sent anywhere.</p>
     <label class="trivyb-check"><input type="checkbox" id="d-user"> <b>5</b> Add <code>USER 65532:65532</code> (non-root)
       <span class="trivyb-cwe">CWE-250</span></label>
     <label class="trivyb-check"><input type="checkbox" id="d-pip"> <b>6</b> Pinned install in a venv, <code>--no-cache-dir</code>
-      <span class="trivyb-cwe">CWE-1104</span></label>
+      <span class="trivyb-cwe">CWE-16</span></label>
     <label class="trivyb-check trivyb-low"><input type="checkbox" id="d-low"> Drop the <code>--severity</code> filter (show LOW too)</label>
     <div class="preset" id="presets"></div>
     <h3>The file Trivy scans</h3>

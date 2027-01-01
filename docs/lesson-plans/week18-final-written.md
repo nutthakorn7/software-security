@@ -1,5 +1,7 @@
 # Lesson Plan — Week 18: Final, Written Exam
 
+> **Not current for AY2026 S2.** Teach from the instructor run sheet: the Week 18 page is current.
+
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |

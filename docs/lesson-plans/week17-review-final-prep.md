@@ -1,5 +1,7 @@
 # Lesson Plan — Week 17: Reflection & Review (pre-Final)
 
+> **Not current for AY2026 S2.** Teach from the instructor run sheet: the class is now a review quiz and a 90-minute practice final paper; see the Week 17 page.
+
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |
