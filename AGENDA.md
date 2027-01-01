@@ -24,43 +24,44 @@ Prepare images, installations, accounts and long reading before class. Complete 
 | 5 | XSS cases, student encoding correction, cookie/CSP observations and the remaining CSRF boundary |
 | 6 | IDOR and authentication cases, correct ownership and token validation, then run positive/negative controls |
 | 10 | API observations 45 + bounded authorization/schema patch 35 + positive/negative tests 20 |
-| 11 | Fuzz/crash 20 + build-specific offset/ret2win 30 + hardened control 20 + safe routine change 20 + evidence 10 |
+| 11 | Fuzz/crash 20 + build-specific offset/ret2win 25 + hardened control 20 + safe routine change 25 + evidence 10 |
 | 12 | SCA 20 + resolver 15 + SBOM 20 + expected-signer/integrity verification 30 + hash/index control 15 |
-| 13 | Scan 20 + manual review 20 + assigned IAM/Dockerfile change 35 + re-test 25 |
+| 13 | Scan 20 + manual container and IAM review 20 + least-privilege policy 35 + allow/deny results and explanation 25 |
 | 14 | Disclosure 20 + output XSS 20 + validation patch 30 + controls 20 + reasoning 10 |
-| 15 | Fail-open/control 20 + gate/logging patch 20 + prepared red CI run 30 + green control 20 + evidence 10 |
+| 15 | Fail-open against fail-closed 20 + red run and reading the tests 30 + your fix and a green run 40 + limits 10; all on your own machine |
 
 Tool-dependent times require preflight and prepared inputs. The budgets are planning estimates, not a completed student timing pilot. Keep references and extended questions; the worksheet identifies the actual core. Real signing/registry/OIDC work, extended binary analysis, additional AI platforms and a full Red/Blue tournament are preparation/extension when they exceed the block. They add no hidden compulsory marks.
 
-## Review weeks 7 and 17
+## Week 17: practice final
+
+Week 7 was a 90-minute practice midterm on paper, without a quiz. Week 17 (Tuesday 2 March 2027):
 
 | Minutes | Activity |
 |---|---|
-| 0–30 | Cumulative review quiz, existing 25-point instrument |
-| 30–50 | Selected Jeopardy clues based on errors |
-| 50–120 | Two bounded mock checkpoints from taught topics |
-| 120–145 | Correct and explain controls; exam logistics |
-| 145–150 | Save revision actions |
+| 0–30 | Cumulative review quiz, 25 points |
+| 30–35 | Hand out the practice paper and read the first page |
+| 35–125 | Practice final paper, 90 minutes, closed book |
+| 125–148 | Self-marking with a printed answer outline; personal revision list |
+| 148–150 | Next steps |
 
-The full mock banks remain optional practice. No thirteenth graded worksheet is created.
+The practice paper gives no marks. The two practice checkpoints are optional, at home. No thirteenth graded worksheet is created.
 
 ## Exams: midterm (single written sitting), 18 and 19
 
 **Updated 2026-12-13:** the Week 9 individual practical is cancelled; its 12 course points moved
 into the Week 8 written exam, now a single 20-point sitting at the official academic-calendar slot
-(Tuesday 5 January 2027, 14:00–15:30, 90 minutes). Its internal task/administration split is not yet
-finalized, unlike the row below which still reflects the old two-sitting format.
+(Tuesday 5 January 2027, 14:00–15:30, 90 minutes).
 
 | Week | Mode | Task block | Administration | Course points |
 |---:|---|---:|---:|---:|
-| 8 | Individual midterm written (old format — see note above) | 145 | 20 | 8 |
-| 9 | *Cancelled — merged into Week 8* | — | — | 12 |
+| 8 | Individual midterm written, one sitting | 90 in total | — | 20 |
+| 9 | *Cancelled — merged into Week 8* | — | — | — |
 | 18 | Individual final written | 130 | 20 | 10 |
 | 19 | Team final practical, four bounded stations | 130 | 20 | 15 |
 
-The final written (Week 18) and final practical (Week 19) sittings are unchanged: closed-book paper
-exams in the 09:05–11:50 slot (165 minutes): 10 minutes of instructions, 145 for tasks and checking
-(final practical: 10 to brief/check targets, 130 for tasks, 10 for collection). No project Q&A takes
+The final written (Week 18) and final practical (Week 19) exams are on paper, 150 minutes each:
+10 minutes of instructions, 130 for tasks and checking, 10 for collection. The final exam period is
+8–16 March 2027; the date, time and room come in an official notice. No project Q&A takes
 time from Week 19. CTFd dynamic points, first-blood and Houses XP remain engagement-only; use the
 fixed academic rubric and conversion.
 

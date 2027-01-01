@@ -39,6 +39,30 @@ Take a small web/API application (provided starter, or your own with instructor 
 
 **Due:** Sunday 28 February 2027, 23:59 (Thai time), on learn.zcr.ai/submit: one report PDF per team, with the code commit link and the unlisted video link inside. **Late:** −10% per started day; 0 after 10 days.
 
+## Sign your release
+
+Sign one thing: the image, or the file that you release. Both use Cosign.
+
+- **An image in a registry:** [`sign.sh`](../labs/week12-supply-chain/sign.sh) from Week 12 shows the steps. It signs with
+  a browser login, and your email address is then visible in a public log. In your own check, replace
+  the `.*` values with your own identity and issuer: `.*` accepts a signature from anybody.
+- **A file:** make a key pair with `cosign generate-key-pair`, sign with `cosign sign-blob`, and check
+  with `cosign verify-blob`. The exact options are in the official guide:
+  [Signing blobs](https://docs.sigstore.dev/cosign/signing/signing_with_blobs/).
+- Never commit `cosign.key`. Commit `cosign.pub`, so that others can check your signature.
+- In the report, show the check that says yes, and the same check saying no for a changed file.
+
+## CI in your repository
+
+The Week 15 template [`security-ci.yml`](../labs/week15-devsecops-pipeline/security-ci.yml) scans the **whole** repository. Before you use it:
+
+- **Your project is inside a fork of the course repository?** The scan then also reads every weekly lab,
+  and those are vulnerable on purpose, so the run stays red. Keep the project in a repository of its own.
+- **Your repository is private?** The four "Upload ... SARIF" steps fail without a paid GitHub
+  feature. Delete those four steps and keep the "Gate" steps. Give the instructor access to the repository.
+- **Red because of a secret?** Gitleaks reads the full history. A secret that you committed once is
+  found even after you delete it from the file. Explain it in the report and change the secret.
+
 ## Peer-contribution evaluation (individual fairness)
 
 There are two graded team assessments: this project (15%) and the

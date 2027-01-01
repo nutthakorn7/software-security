@@ -1,8 +1,6 @@
 # Weekly Quiz — Week 14 (AI / LLM Security)
 
-**~5 min · in-class · 5 questions · low-stakes** (drop lowest). No devices / locked browser.
-
-**Name:** ____________  **Student ID:** ________
+**About 10 minutes · in class · 5 multiple-choice questions · low-stakes** (the lowest one weekly quiz is dropped). The graded quiz runs on `learn.zcr.ai/quiz` with your own one-time code. This page is a reference copy for practice.
 
 ## MCQ (5 × 1)
 1. **Prompt injection** (the #1 LLM risk) is when:

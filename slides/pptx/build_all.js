@@ -78,7 +78,7 @@ function parseBlock(block) {
         // a command to run.
         if (codeLang === "sim") {
           const slug = code.join("\n").trim();
-          body.push({ t: "raw", v: `Try it live: /sim/${slug} (interactive simulation, web only)` });
+          body.push({ t: "raw", v: `Try it live: https://learn.zcr.ai/sim/${slug} (interactive simulation)` });
         } else {
           body.push({ t: "code", v: code.join("\n") });
         }

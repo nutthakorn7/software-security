@@ -1,5 +1,7 @@
 # Lesson Plan — Week 16: Capstone Studio & CTF Warm-up
 
+> **Not current for AY2026 S2.** Teach from the instructor run sheet: the Week 16 worksheet and slides are current; the project is due on Sunday 28 February 2027, 23:59.
+
 | | |
 |---|---|
 | **Course** | Software Security 2 (02005094, KOSEN-KMITL) |

@@ -35,7 +35,7 @@ The last command runs the signature checker: it fails before you complete `trust
 
 ## ✅ This week — what to do
 1. **Before class** — Docker Desktop working (Week 1 *Lab 0*); while online, build the checker image (above). Skim last week's recap.
-2. **Slides, then class** — read `slides/week12.md` and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
+2. **Slides, then class** — read the [slides](https://learn.zcr.ai/learn/software-security-kosen/week12-supply-chain/slides) and the worksheet's Part 2 to prepare. Class opens with the weekly quiz (10 min) and a short explanation and demo (15 min).
 3. **Lab (in class)** — do the five core tasks in the worksheet's Part 3: supplied SCA results (20 min), resolver case (15), SBOM (20), your key-pin control (30) and hash/index control (15). Then do the written section for your student ID this week (odd: Conventional 40; even: AIR-Sec 20/10/10), after class if needed. `bash sca_scan.sh` and `sign.sh` are optional extensions.
 4. **Submit by Monday 1 February 2027, 23:59** — worksheet PDF → `learn.zcr.ai/submit` · code → GitHub (commit link to `student_task.py` on branch `wk12`) · weekly quiz → `learn.zcr.ai/quiz`. (How: [SUBMISSION.md](../../SUBMISSION.md).)
 5. **Project** — apply this week's lesson to your [NoteVault project](../../project/README.md) where it fits.

@@ -53,10 +53,11 @@ Answer in 2–4 sentences each. Everyone should read these to prepare; only Conv
 
 **Prerequisites:** Docker and `python3` on your machine. On Windows, type every command in the Ubuntu app. The signature checker runs in a small Docker image with OpenSSL, so nothing else is needed.
 
-**Before class — build the checker image once, while online:**
+**Before class — while online, build the checker image once and pull the Python image for core task 5:**
 ```bash
 cd ~/software-security/labs/week12-supply-chain
 docker build -f Dockerfile.student -t softsec-student-checks:local .
+docker pull python:3.9-slim
 ```
 
 Type every command below in this lab folder (`cd ~/software-security/labs/week12-supply-chain`).
@@ -65,7 +66,7 @@ Type every command below in this lab folder (`cd ~/software-security/labs/week12
 ```bash
 cat requirements.txt
 ```
-You should see nine pinned packages, each deliberately an old version. Open `sca-core.snapshot.json` in a text editor. It is a real pip-audit 2.10.1 run your instructor captured ahead of time (57 advisories across 5 packages): label it as supplied evidence, not your own scan. Pick three findings and record package, current version, advisory/CVE id and fixed version. *Deliverable:* the package list + your 3-row table + which OWASP/CWE this maps to (A03, CWE-1104/1395).
+You should see nine pinned packages, each deliberately an old version. Open `sca-core.snapshot.json` in a text editor. It is a real pip-audit 2.10.1 run your instructor captured ahead of time (57 entries across 5 packages, 31 different advisories, because some are listed twice): label it as supplied evidence, not your own scan. Pick three findings with different ids and record package, current version, advisory/CVE id and fixed version. *Deliverable:* the package list + your 3-row table + which OWASP/CWE this maps to (A03, CWE-1104/1395).
 
 **Core task 2 — Resolver case (15 min).** Run the bounded resolver model three ways:
 ```bash
@@ -204,7 +205,7 @@ idea.
 
 ## Part 4 — Reflection
 
-1. **Mapping:** table — finding | tool (`sca_scan.sh` / `sign.sh`) | OWASP 2025 id | CWE | fix.
+1. **Mapping:** table — finding | tool or evidence you used in the core tasks | OWASP 2025 id | CWE | fix.
 2. **Real breach:** analyze the **XZ Utils backdoor (CVE-2024-3094)**. Which OWASP/CWE applies, and would an SBOM + signing + provenance gate have caught a maliciously-modified upstream dependency? (Compare with SolarWinds or Log4Shell if useful.)
 3. **Best mitigation + SLSA self-assessment:** one paragraph — which SLSA level your defenses reach and why, and the single highest-leverage control for your team.
 
