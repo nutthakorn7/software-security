@@ -36,9 +36,9 @@ Viva/reproduction checks verify submitted work within existing criteria, without
 
 ## Timetable and workload
 
-Ordinary slots: quiz/review10 + brief15 + practical100 + debrief20 + capture5 =150. Review slots: cumulativequiz30 + selectedclues20 + boundedmock70 + correction25 + save5. Week 16: brief10 + build/peer100 + clarification30 + notes10. Week 20: returnedwork20 + corrections40 + projectclarification45 + reflection35 + close10.
+Ordinary slots: quiz/review10 + brief15 + practical100 + debrief20 + capture5 =150. Review slots: Week 7 handout 10 + practice midterm 90 + self-check 25 + common errors 20 + close 5; Week 17 review quiz 30 + handout 5 + practice final paper 90 + self-marking 23 + close 2. Week 16: brief10 + build/peer100 + clarification30 + notes10. Week 20: returnedwork20 + corrections40 + projectclarification45 + reflection35 + close10.
 
-Written sittings reserve130task +20administration; practicals130task +20brief/submission. Week 19 has four bounded stations, raw 100, and no project Q&A. Videos≤5 minutes, report and code are due on Sunday 28 February 2027, 23:59; clarification usesW16/W20. See [AGENDA](../AGENDA.md) and [lesson plans](lesson-plans/).
+The final written sitting reserves 130 task + 20 administration; the final practical 130 task + 20 brief/submission. The midterm is one 90-minute written sitting (Tuesday 5 January 2027, 14:00–15:30). Week 19 has four bounded stations, raw 100, and no project Q&A. Videos≤5 minutes, report and code are due on Sunday 28 February 2027, 23:59; clarification usesW16/W20. See [AGENDA](../AGENDA.md) and [lesson plans](lesson-plans/).
 
 | Ability | Midterm | Final | Quiz/participation | Worksheets | Project | Total |
 |---|---:|---:|---:|---:|---:|---:|

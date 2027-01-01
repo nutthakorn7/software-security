@@ -15,8 +15,8 @@
 | **🔁 Reflection & Review** | **7** | Consolidate Wk 1–6, mock CTF, exam prep |
 | **📝 MIDTERM** | **8–9** | One written exam, Tuesday 5 January 2027 14:00–15:30 (20%); no separate hands-on practical |
 | **Unit C — Systems & Modern Stack** | 10–16 | API, memory safety, supply chain, cloud, AI/LLM, DevSecOps, capstone |
-| **🔁 Reflection & Review** | **17** | Consolidate Wk 10–16, mock CTF, exam prep |
-| **📝 FINAL EXAM** | **18–19** | Wk18 = written (cumulative, emphasis Wk10–16) · Wk19 = team practical on paper (four stations) |
+| **🔁 Practice final & review** | **17** | Review quiz, then a 90-minute practice final paper (Weeks 10–15) and self-marking |
+| **📝 FINAL EXAM** | **18–19** | Wk18 = written (cumulative, emphasis Wk10–15) · Wk19 = team practical on paper (four stations) |
 | **🗒️ Feedback** | **20** | Exam feedback, corrections, recurring misconceptions, course reflection |
 
 **12 teaching weeks** (1–6, 10–15) · **1 capstone week** (16) · **2 review weeks** (7, 17) · **2 exam blocks** (8–9, 18–19) · **1 feedback week** (20).
@@ -33,9 +33,9 @@ AI-resilient structure (see [AGENDA.md](AGENDA.md) for time-boxing):
 - **🤖 Audit the AI** — students critique an AI-generated exploit/fix (find the insecure/hallucinated parts).
 - **🧠 Explain-in-Plain-English + Prompt Problem** — comprehension + AI-literacy (Denny et al. 2024).
 - **Viva spot-checks** — 2–3 students reproduce/explain live (graded on understanding).
-- **Engagement layer** — points feed a season-long **CTFd scoreboard**, **Houses**/XP, and a weekly Hall of Fame. Houses are persistent, mixed-ability, and **non-graded**; the graded project teams (2–3) nest inside them (see the syllabus *Teams & Houses*).
+- **Engagement layer** — points feed a season-long **CTFd scoreboard**, **Houses**/XP, and a weekly Hall of Fame. Houses are persistent, mixed-ability, and **non-graded**; the graded project teams (2–3) nest inside them.
 
-> A short **weekly quiz** opens each teaching week (the lowest one is dropped); the two cumulative review quizzes run in the **W7/W17** review weeks.
+> A short **weekly quiz** opens each teaching week (the lowest one is dropped); one cumulative review quiz runs in **Week 17**.
 
 ---
 
@@ -129,18 +129,18 @@ AI-resilient structure (see [AGENDA.md](AGENDA.md) for time-boxing):
 - **Why it's exciting:** direct adversarial competition; ties every prior week together.
 - **♻️ Existing repo:** `labs/week15-devsecops-pipeline/` already built.
 
-### Week 16 — Capstone Studio & CTF Warm-up
-- **Format:** Team capstone work-in-progress demos (attack → root cause → fix walkthrough) + a **practice CTF tournament** that previews the final.
-- **🏆 Signature activity:** cross-team CTF scrimmage; teams also peer-review each other's term projects.
+### Week 16 — Project Studio (formative checkpoint)
+- **Format:** Teams work on the term project in class: build, test and peer review, then project clarification with the instructor. No worksheet marks.
+- **Optional:** a scrimmage bank for teams whose project checkpoint is ready. It gives no marks and needs no flags.
 
 ---
 
 ## 🔁 Week 17 — Practice final & review (pre-Final)
-- **Format:** review quiz, then a 90-minute practice final paper on paper (Weeks 10–15), then self-marking with a printed answer outline.
+- **Format:** review quiz on `learn.zcr.ai/quiz`, then a 90-minute practice final exam that you write on paper (Weeks 10–15), then you mark your own answers with a printed answer outline.
 - **Optional, at home:** two practice checkpoints from Weeks 10 and 14.
 
 ## 📝 Weeks 18–19 — FINAL EXAM
-- **Week 18 — Written exam:** cumulative, with emphasis on Weeks 10–16 (API, memory safety, supply chain, cloud, AI/LLM, DevSecOps) — this is what `labs/week18-final-written/exam.md` implements.
+- **Week 18 — Written exam:** cumulative, with emphasis on Weeks 10–15 (API, memory safety, supply chain, cloud, AI/LLM, DevSecOps) — this is what `labs/week18-final-written/exam.md` implements.
 - **Week 19 — Final team practical (on paper):** closed book, four stations, one answer booklet per team. The project report, code and demo video (threat model → vulns → remediation → SBOM/signing → CI pipeline) are handed in earlier, by Sunday 28 February 2027, 23:59.
 
 ---
@@ -158,9 +158,9 @@ AI-resilient structure (see [AGENDA.md](AGENDA.md) for time-boxing):
 | Midterm — single written exam, Tue 5 Jan 2027 *(individual)* | 20% |
 | Final — Wk 18 written *(individual)* + Wk 19 team practical on paper *(team)* | 25% |
 | Term project — secure build + threat model + remediation report *(team of 2–3)* | 15% |
-| Weekly quizzes (the lowest one is dropped), the two review quizzes and participation | 10% |
+| Weekly quizzes (the lowest one is dropped), the Week 17 review quiz and participation | 10% |
 
-*See the syllabus **Assessment** + **Teams & Houses** for the individual-vs-team split and the non-graded Houses engagement layer.*
+*See the syllabus **Assessment** section for the individual and team split. Houses, game XP and CTFd points are not graded.*
 
 ---
 

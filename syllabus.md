@@ -39,7 +39,7 @@ Use only the supplied sandbox. Preflight the Week 11 architecture/toolchain; a m
 | 5 | XSS, cookie/CSP and CSRF boundaries; student output-encoding correction and controls |
 | 6 | Authentication and access control; ownership/token-verification correction and tests |
 | 7 | Cumulative review and selected bounded mock checkpoints |
-| 8 | Individual midterm written examination (cancelled 2026-12-13: now a single sitting, Tue 5 Jan 2027 — see note below) |
+| 8 | Individual midterm written examination: one sitting on Tuesday 5 January 2027, 14:00–15:30 (not in the normal class time; see note below) |
 | 9 | *Cancelled on 13 December 2026: the practical was merged into the single written midterm. No class and no exam in this slot* |
 | 10 | API BOLA/mass assignment; bounded authorization/schema patch and regression tests |
 | 11 | Memory safety; fuzz/crash analysis, build-specific exploit/control and safe routine change |

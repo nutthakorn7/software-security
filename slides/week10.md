@@ -257,7 +257,7 @@ The client sends the same two extra fields. The server ignores them and sets its
 
 ![The ten OWASP API Security Top 10:2023 categories as a single map, with API1 (BOLA), API3 (BOPLA / mass assignment) and API4 (unrestricted resource consumption) highlighted as this week's three graded bugs and the other seven shown as the rest of the map. Footnote: API3:2023 BOPLA folds in the old 2019 "excessive data exposure". The three we drill are authorization and design bugs, not input-validation bugs.](img/api-top10-map.svg)
 
-<!-- The overview that frames the three graded bugs against the full ten. Don't read all ten aloud — point at the three orange ones and say "these are today; the other seven exist and they are not graded in this course." Reinforces the taxonomy note (API3 absorbs excessive data exposure). ~2 min. -->
+<!-- The overview that frames the three graded bugs against the full ten. Don't read all ten aloud — point at the three orange ones and say "these are today; the other seven exist, but this week's worksheet does not grade them." Reinforces the taxonomy note (API3 absorbs excessive data exposure). ~2 min. -->
 
 ---
 
